@@ -1,0 +1,2254 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-27 14:39:14.613
+ ***** ** ***  *** **   PROGRAM STARTED ON                              node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               4032769
+  **** **  *******  **  PROGRAM STARTED IN /path/to/folder
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   bd889df7c8
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-27 14:37:25
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                             /path/to/folder
+ CP2K| Program executable     /path/to/folder
+ CP2K| Data directory path    /path/to/folder
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527465920     527465920     527465920     527465920
+ MEMORY| MemFree             342238368     342238368     342238368     342238368
+ MEMORY| Buffers               1105236       1105236       1105236       1105236
+ MEMORY| Cached              127715624     127715624     127715624     127715624
+ MEMORY| Slab                 24700364      24700364      24700364      24700364
+ MEMORY| SReclaimable         12824004      12824004      12824004      12824004
+ MEMORY| MemLikelyFree       472775600     472775600     472775600     472775600
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                               SPME
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.3500
+ EWALD| Real Space Cutoff [          ANGSTROM]                            9.6398
+ EWALD| G-space max. Miller index                         17        20        75
+ EWALD| Spline interpolation order                                             6
+
+ CELL| Volume [angstrom^3]:                                         24653.048895
+ CELL| Vector a [angstrom]:      16.872     0.000     0.000   |a| =    16.872133
+ CELL| Vector b [angstrom]:       0.000    19.482     0.000   |b| =    19.482262
+ CELL| Vector c [angstrom]:       0.000     0.000    75.000   |c| =    75.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                     24653.048895
+ CELL_REF| Vector a [angstrom    16.872     0.000     0.000   |a| =    16.872133
+ CELL_REF| Vector b [angstrom     0.000    19.482     0.000   |b| =    19.482262
+ CELL_REF| Vector c [angstrom     0.000     0.000    75.000   |c| =    75.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                           452
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                       452
+ GENERATE|  Preliminary Number of Bends generated:                           226
+ GENERATE|  Number of Bends generated:                                       226
+ GENERATE|  Number of UB generated:                                          226
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| Missing Bond              (        O,        H)                    
+ FORCEFIELD| Missing Angle             (        H,        O,        H)          
+
+ FORCEFIELD| WARNING: Ignoring missing critical FF parameters! CP2K GOES!
+ FORCEFIELD| Critical parameters are: Bonds, Bends and Charges
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| Missing Urey-Bradley      (        H,        O,        H)          
+
+ FORCEFIELD| WARNING: Ignoring missing critical FF parameters! CP2K GOES!
+ FORCEFIELD| Critical parameters are: Bonds, Bends and Charges
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: Ignoring missing critical FF parameters! CP2K GOES!
+ FORCEFIELD| Critical parameters are: Bonds, Bends and Charges
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| Missing Spline_Bond_Env   (       PT,       PT)                    
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+
+ FORCEFIELD| WARNING: Ignoring missing critical FF parameters! CP2K GOES!
+ FORCEFIELD| Critical parameters are: Bonds, Bends and Charges
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED14 interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| Missing Spline_Non_Bond_En(       PT,       PT)                    
+                                                                                
+                                                                                
+                                                                                
+
+ FORCEFIELD| WARNING: Ignoring missing critical FF parameters! CP2K GOES!
+ FORCEFIELD| Critical parameters are: Bonds, Bends and Charges
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            3
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: Pt          Atomic kind name:   Pt
+        Automatic name: F                             Number of molecules:   192
+
+     2. Molecule kind: WAT                       Number of atoms:              3
+                     Atom         Atomic kind name
+                        1                        O
+                        2                        H
+                        3                        H
+
+        The name was automatically generated: F
+        Number of molecules:    226
+        Molecule list:              193       194       195       196       197
+                                    198       199       200       201       202
+                                    203       204       205       206       207
+                                    208       209       210       211       212
+                                    213       214       215       216       217
+                                    218       219       220       221       222
+                                    223       224       225       226       227
+                                    228       229       230       231       232
+                                    233       234       235       236       237
+                                    238       239       240       241       242
+                                    243       244       245       246       247
+                                    248       249       250       251       252
+                                    253       254       255       256       257
+                                    258       259       260       261       262
+                                    263       264       265       266       267
+                                    268       269       270       271       272
+                                    273       274       275       276       277
+                                    278       279       280       281       282
+                                    283       284       285       286       287
+                                    288       289       290       291       292
+                                    293       294       295       296       297
+                                    298       299       300       301       302
+                                    303       304       305       306       307
+                                    308       309       310       311       312
+                                    313       314       315       316       317
+                                    318       319       320       321       322
+                                    323       324       325       326       327
+                                    328       329       330       331       332
+                                    333       334       335       336       337
+                                    338       339       340       341       342
+                                    343       344       345       346       347
+                                    348       349       350       351       352
+                                    353       354       355       356       357
+                                    358       359       360       361       362
+                                    363       364       365       366       367
+                                    368       369       370       371       372
+                                    373       374       375       376       377
+                                    378       379       380       381       382
+                                    383       384       385       386       387
+                                    388       389       390       391       392
+                                    393       394       395       396       397
+                                    398       399       400       401       402
+                                    403       404       405       406       407
+                                    408       409       410       411       412
+                                    413       414       415       416       417
+                                    418
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 Pt          -7.791000     -9.089000     -3.372000   0.0000 195.0840
+      2    1 Pt          -4.979000     -9.089000     -3.372000   0.0000 195.0840
+      3    1 Pt          -2.167000     -9.089000     -3.372000   0.0000 195.0840
+      4    1 Pt           0.645000     -9.089000     -3.372000   0.0000 195.0840
+      5    1 Pt           3.457000     -9.089000     -3.372000   0.0000 195.0840
+      6    1 Pt           6.269000     -9.089000     -3.372000   0.0000 195.0840
+      7    1 Pt          -6.385000     -6.654000     -3.372000   0.0000 195.0840
+      8    1 Pt          -3.573000     -6.654000     -3.372000   0.0000 195.0840
+      9    1 Pt          -0.761000     -6.654000     -3.372000   0.0000 195.0840
+     10    1 Pt           2.051000     -6.654000     -3.372000   0.0000 195.0840
+     11    1 Pt           4.863000     -6.654000     -3.372000   0.0000 195.0840
+     12    1 Pt           7.675000     -6.654000     -3.372000   0.0000 195.0840
+     13    1 Pt          -7.791000     -4.218000     -3.372000   0.0000 195.0840
+     14    1 Pt          -4.979000     -4.218000     -3.372000   0.0000 195.0840
+     15    1 Pt          -2.167000     -4.218000     -3.372000   0.0000 195.0840
+     16    1 Pt           0.645000     -4.218000     -3.372000   0.0000 195.0840
+     17    1 Pt           3.457000     -4.218000     -3.372000   0.0000 195.0840
+     18    1 Pt           6.269000     -4.218000     -3.372000   0.0000 195.0840
+     19    1 Pt          -6.385000     -1.783000     -3.372000   0.0000 195.0840
+     20    1 Pt          -3.573000     -1.783000     -3.372000   0.0000 195.0840
+     21    1 Pt          -0.761000     -1.783000     -3.372000   0.0000 195.0840
+     22    1 Pt           2.051000     -1.783000     -3.372000   0.0000 195.0840
+     23    1 Pt           4.863000     -1.783000     -3.372000   0.0000 195.0840
+     24    1 Pt           7.675000     -1.783000     -3.372000   0.0000 195.0840
+     25    1 Pt          -7.791000      0.652000     -3.372000   0.0000 195.0840
+     26    1 Pt          -4.979000      0.652000     -3.372000   0.0000 195.0840
+     27    1 Pt          -2.167000      0.652000     -3.372000   0.0000 195.0840
+     28    1 Pt           0.645000      0.652000     -3.372000   0.0000 195.0840
+     29    1 Pt           3.457000      0.652000     -3.372000   0.0000 195.0840
+     30    1 Pt           6.269000      0.652000     -3.372000   0.0000 195.0840
+     31    1 Pt          -6.385000      3.087000     -3.372000   0.0000 195.0840
+     32    1 Pt          -3.573000      3.087000     -3.372000   0.0000 195.0840
+     33    1 Pt          -0.761000      3.087000     -3.372000   0.0000 195.0840
+     34    1 Pt           2.051000      3.087000     -3.372000   0.0000 195.0840
+     35    1 Pt           4.863000      3.087000     -3.372000   0.0000 195.0840
+     36    1 Pt           7.675000      3.087000     -3.372000   0.0000 195.0840
+     37    1 Pt          -7.791000      5.523000     -3.372000   0.0000 195.0840
+     38    1 Pt          -4.979000      5.523000     -3.372000   0.0000 195.0840
+     39    1 Pt          -2.167000      5.523000     -3.372000   0.0000 195.0840
+     40    1 Pt           0.645000      5.523000     -3.372000   0.0000 195.0840
+     41    1 Pt           3.457000      5.523000     -3.372000   0.0000 195.0840
+     42    1 Pt           6.269000      5.523000     -3.372000   0.0000 195.0840
+     43    1 Pt          -6.385000      7.958000     -3.372000   0.0000 195.0840
+     44    1 Pt          -3.573000      7.958000     -3.372000   0.0000 195.0840
+     45    1 Pt          -0.761000      7.958000     -3.372000   0.0000 195.0840
+     46    1 Pt           2.051000      7.958000     -3.372000   0.0000 195.0840
+     47    1 Pt           4.863000      7.958000     -3.372000   0.0000 195.0840
+     48    1 Pt           7.675000      7.958000     -3.372000   0.0000 195.0840
+     49    1 Pt          -6.385000     -8.277000     -1.076000   0.0000 195.0840
+     50    1 Pt          -3.573000     -8.277000     -1.076000   0.0000 195.0840
+     51    1 Pt          -0.761000     -8.277000     -1.076000   0.0000 195.0840
+     52    1 Pt           2.051000     -8.277000     -1.076000   0.0000 195.0840
+     53    1 Pt           4.863000     -8.277000     -1.076000   0.0000 195.0840
+     54    1 Pt           7.675000     -8.277000     -1.076000   0.0000 195.0840
+     55    1 Pt          -7.791000     -5.842000     -1.076000   0.0000 195.0840
+     56    1 Pt          -4.979000     -5.842000     -1.076000   0.0000 195.0840
+     57    1 Pt          -2.167000     -5.842000     -1.076000   0.0000 195.0840
+     58    1 Pt           0.645000     -5.842000     -1.076000   0.0000 195.0840
+     59    1 Pt           3.457000     -5.842000     -1.076000   0.0000 195.0840
+     60    1 Pt           6.269000     -5.842000     -1.076000   0.0000 195.0840
+     61    1 Pt          -6.385000     -3.407000     -1.076000   0.0000 195.0840
+     62    1 Pt          -3.573000     -3.407000     -1.076000   0.0000 195.0840
+     63    1 Pt          -0.761000     -3.407000     -1.076000   0.0000 195.0840
+     64    1 Pt           2.051000     -3.407000     -1.076000   0.0000 195.0840
+     65    1 Pt           4.863000     -3.407000     -1.076000   0.0000 195.0840
+     66    1 Pt           7.675000     -3.407000     -1.076000   0.0000 195.0840
+     67    1 Pt          -7.791000     -0.971000     -1.076000   0.0000 195.0840
+     68    1 Pt          -4.979000     -0.971000     -1.076000   0.0000 195.0840
+     69    1 Pt          -2.167000     -0.971000     -1.076000   0.0000 195.0840
+     70    1 Pt           0.645000     -0.971000     -1.076000   0.0000 195.0840
+     71    1 Pt           3.457000     -0.971000     -1.076000   0.0000 195.0840
+     72    1 Pt           6.269000     -0.971000     -1.076000   0.0000 195.0840
+     73    1 Pt          -6.385000      1.464000     -1.076000   0.0000 195.0840
+     74    1 Pt          -3.573000      1.464000     -1.076000   0.0000 195.0840
+     75    1 Pt          -0.761000      1.464000     -1.076000   0.0000 195.0840
+     76    1 Pt           2.051000      1.464000     -1.076000   0.0000 195.0840
+     77    1 Pt           4.863000      1.464000     -1.076000   0.0000 195.0840
+     78    1 Pt           7.675000      1.464000     -1.076000   0.0000 195.0840
+     79    1 Pt          -7.791000      3.899000     -1.076000   0.0000 195.0840
+     80    1 Pt          -4.979000      3.899000     -1.076000   0.0000 195.0840
+     81    1 Pt          -2.167000      3.899000     -1.076000   0.0000 195.0840
+     82    1 Pt           0.645000      3.899000     -1.076000   0.0000 195.0840
+     83    1 Pt           3.457000      3.899000     -1.076000   0.0000 195.0840
+     84    1 Pt           6.269000      3.899000     -1.076000   0.0000 195.0840
+     85    1 Pt          -6.385000      6.334000     -1.076000   0.0000 195.0840
+     86    1 Pt          -3.573000      6.334000     -1.076000   0.0000 195.0840
+     87    1 Pt          -0.761000      6.334000     -1.076000   0.0000 195.0840
+     88    1 Pt           2.051000      6.334000     -1.076000   0.0000 195.0840
+     89    1 Pt           4.863000      6.334000     -1.076000   0.0000 195.0840
+     90    1 Pt           7.675000      6.334000     -1.076000   0.0000 195.0840
+     91    1 Pt          -7.791000      8.770000     -1.076000   0.0000 195.0840
+     92    1 Pt          -4.979000      8.770000     -1.076000   0.0000 195.0840
+     93    1 Pt          -2.167000      8.770000     -1.076000   0.0000 195.0840
+     94    1 Pt           0.645000      8.770000     -1.076000   0.0000 195.0840
+     95    1 Pt           3.457000      8.770000     -1.076000   0.0000 195.0840
+     96    1 Pt           6.269000      8.770000     -1.076000   0.0000 195.0840
+     97    1 Pt          -7.791000     -7.465000      1.220000   0.0000 195.0840
+     98    1 Pt          -4.979000     -7.465000      1.220000   0.0000 195.0840
+     99    1 Pt          -2.167000     -7.465000      1.220000   0.0000 195.0840
+    100    1 Pt           0.645000     -7.465000      1.220000   0.0000 195.0840
+    101    1 Pt           3.457000     -7.465000      1.220000   0.0000 195.0840
+    102    1 Pt           6.269000     -7.465000      1.220000   0.0000 195.0840
+    103    1 Pt          -6.385000     -5.030000      1.220000   0.0000 195.0840
+    104    1 Pt          -3.573000     -5.030000      1.220000   0.0000 195.0840
+    105    1 Pt          -0.761000     -5.030000      1.220000   0.0000 195.0840
+    106    1 Pt           2.051000     -5.030000      1.220000   0.0000 195.0840
+    107    1 Pt           4.863000     -5.030000      1.220000   0.0000 195.0840
+    108    1 Pt           7.675000     -5.030000      1.220000   0.0000 195.0840
+    109    1 Pt          -7.791000     -2.595000      1.220000   0.0000 195.0840
+    110    1 Pt          -4.979000     -2.595000      1.220000   0.0000 195.0840
+    111    1 Pt          -2.167000     -2.595000      1.220000   0.0000 195.0840
+    112    1 Pt           0.645000     -2.595000      1.220000   0.0000 195.0840
+    113    1 Pt           3.457000     -2.595000      1.220000   0.0000 195.0840
+    114    1 Pt           6.269000     -2.595000      1.220000   0.0000 195.0840
+    115    1 Pt          -6.385000     -0.160000      1.220000   0.0000 195.0840
+    116    1 Pt          -3.573000     -0.160000      1.220000   0.0000 195.0840
+    117    1 Pt          -0.761000     -0.160000      1.220000   0.0000 195.0840
+    118    1 Pt           2.051000     -0.160000      1.220000   0.0000 195.0840
+    119    1 Pt           4.863000     -0.160000      1.220000   0.0000 195.0840
+    120    1 Pt           7.675000     -0.160000      1.220000   0.0000 195.0840
+    121    1 Pt          -7.791000      2.276000      1.220000   0.0000 195.0840
+    122    1 Pt          -4.979000      2.276000      1.220000   0.0000 195.0840
+    123    1 Pt          -2.167000      2.276000      1.220000   0.0000 195.0840
+    124    1 Pt           0.645000      2.276000      1.220000   0.0000 195.0840
+    125    1 Pt           3.457000      2.276000      1.220000   0.0000 195.0840
+    126    1 Pt           6.269000      2.276000      1.220000   0.0000 195.0840
+    127    1 Pt          -6.385000      4.711000      1.220000   0.0000 195.0840
+    128    1 Pt          -3.573000      4.711000      1.220000   0.0000 195.0840
+    129    1 Pt          -0.761000      4.711000      1.220000   0.0000 195.0840
+    130    1 Pt           2.051000      4.711000      1.220000   0.0000 195.0840
+    131    1 Pt           4.863000      4.711000      1.220000   0.0000 195.0840
+    132    1 Pt           7.675000      4.711000      1.220000   0.0000 195.0840
+    133    1 Pt          -7.791000      7.146000      1.220000   0.0000 195.0840
+    134    1 Pt          -4.979000      7.146000      1.220000   0.0000 195.0840
+    135    1 Pt          -2.167000      7.146000      1.220000   0.0000 195.0840
+    136    1 Pt           0.645000      7.146000      1.220000   0.0000 195.0840
+    137    1 Pt           3.457000      7.146000      1.220000   0.0000 195.0840
+    138    1 Pt           6.269000      7.146000      1.220000   0.0000 195.0840
+    139    1 Pt          -6.385000      9.582000      1.220000   0.0000 195.0840
+    140    1 Pt          -3.573000      9.582000      1.220000   0.0000 195.0840
+    141    1 Pt          -0.761000      9.582000      1.220000   0.0000 195.0840
+    142    1 Pt           2.051000      9.582000      1.220000   0.0000 195.0840
+    143    1 Pt           4.863000      9.582000      1.220000   0.0000 195.0840
+    144    1 Pt           7.675000      9.582000      1.220000   0.0000 195.0840
+    145    1 Pt          -7.791000     -9.089000      3.516000   0.0000 195.0840
+    146    1 Pt          -4.979000     -9.089000      3.516000   0.0000 195.0840
+    147    1 Pt          -2.167000     -9.089000      3.516000   0.0000 195.0840
+    148    1 Pt           0.645000     -9.089000      3.516000   0.0000 195.0840
+    149    1 Pt           3.457000     -9.089000      3.516000   0.0000 195.0840
+    150    1 Pt           6.269000     -9.089000      3.516000   0.0000 195.0840
+    151    1 Pt          -6.385000     -6.654000      3.516000   0.0000 195.0840
+    152    1 Pt          -3.573000     -6.654000      3.516000   0.0000 195.0840
+    153    1 Pt          -0.761000     -6.654000      3.516000   0.0000 195.0840
+    154    1 Pt           2.051000     -6.654000      3.516000   0.0000 195.0840
+    155    1 Pt           4.863000     -6.654000      3.516000   0.0000 195.0840
+    156    1 Pt           7.675000     -6.654000      3.516000   0.0000 195.0840
+    157    1 Pt          -7.791000     -4.218000      3.516000   0.0000 195.0840
+    158    1 Pt          -4.979000     -4.218000      3.516000   0.0000 195.0840
+    159    1 Pt          -2.167000     -4.218000      3.516000   0.0000 195.0840
+    160    1 Pt           0.645000     -4.218000      3.516000   0.0000 195.0840
+    161    1 Pt           3.457000     -4.218000      3.516000   0.0000 195.0840
+    162    1 Pt           6.269000     -4.218000      3.516000   0.0000 195.0840
+    163    1 Pt          -6.385000     -1.783000      3.516000   0.0000 195.0840
+    164    1 Pt          -3.573000     -1.783000      3.516000   0.0000 195.0840
+    165    1 Pt          -0.761000     -1.783000      3.516000   0.0000 195.0840
+    166    1 Pt           2.051000     -1.783000      3.516000   0.0000 195.0840
+    167    1 Pt           4.863000     -1.783000      3.516000   0.0000 195.0840
+    168    1 Pt           7.675000     -1.783000      3.516000   0.0000 195.0840
+    169    1 Pt          -7.791000      0.652000      3.516000   0.0000 195.0840
+    170    1 Pt          -4.979000      0.652000      3.516000   0.0000 195.0840
+    171    1 Pt          -2.167000      0.652000      3.516000   0.0000 195.0840
+    172    1 Pt           0.645000      0.652000      3.516000   0.0000 195.0840
+    173    1 Pt           3.457000      0.652000      3.516000   0.0000 195.0840
+    174    1 Pt           6.269000      0.652000      3.516000   0.0000 195.0840
+    175    1 Pt          -6.385000      3.087000      3.516000   0.0000 195.0840
+    176    1 Pt          -3.573000      3.087000      3.516000   0.0000 195.0840
+    177    1 Pt          -0.761000      3.087000      3.516000   0.0000 195.0840
+    178    1 Pt           2.051000      3.087000      3.516000   0.0000 195.0840
+    179    1 Pt           4.863000      3.087000      3.516000   0.0000 195.0840
+    180    1 Pt           7.675000      3.087000      3.516000   0.0000 195.0840
+    181    1 Pt          -7.791000      5.523000      3.516000   0.0000 195.0840
+    182    1 Pt          -4.979000      5.523000      3.516000   0.0000 195.0840
+    183    1 Pt          -2.167000      5.523000      3.516000   0.0000 195.0840
+    184    1 Pt           0.645000      5.523000      3.516000   0.0000 195.0840
+    185    1 Pt           3.457000      5.523000      3.516000   0.0000 195.0840
+    186    1 Pt           6.269000      5.523000      3.516000   0.0000 195.0840
+    187    1 Pt          -6.385000      7.958000      3.516000   0.0000 195.0840
+    188    1 Pt          -3.573000      7.958000      3.516000   0.0000 195.0840
+    189    1 Pt          -0.761000      7.958000      3.516000   0.0000 195.0840
+    190    1 Pt           2.051000      7.958000      3.516000   0.0000 195.0840
+    191    1 Pt           4.863000      7.958000      3.516000   0.0000 195.0840
+    192    1 Pt           7.675000      7.958000      3.516000   0.0000 195.0840
+    193    2 O            2.615000      5.885000     23.170000   0.0000  15.9994
+    194    3 H            1.727000      6.227000     23.068000   0.0000   1.0079
+    195    3 H            2.899000      5.685000     22.278000   0.0000   1.0079
+    196    2 O            0.579000      8.486000     29.054000   0.0000  15.9994
+    197    3 H            1.150000      7.718000     29.054000   0.0000   1.0079
+    198    3 H            0.579000      8.785000     28.144000   0.0000   1.0079
+    199    2 O            4.791000      4.469000     24.203000   0.0000  15.9994
+    200    3 H            4.898000      5.369000     24.510000   0.0000   1.0079
+    201    3 H            3.881000      4.420000     23.913000   0.0000   1.0079
+    202    2 O            6.632000      7.437000     28.536000   0.0000  15.9994
+    203    3 H            7.140000      7.935000     29.176000   0.0000   1.0079
+    204    3 H            7.163000      6.661000     28.360000   0.0000   1.0079
+    205    2 O            8.280000      1.276000     27.134000   0.0000  15.9994
+    206    3 H            8.588000      0.721000     26.417000   0.0000   1.0079
+    207    3 H            7.350000      1.411000     26.951000   0.0000   1.0079
+    208    2 O            6.274000      9.868000     26.652000   0.0000  15.9994
+    209    3 H            5.870000      9.155000     26.156000   0.0000   1.0079
+    210    3 H            6.360000      9.523000     27.541000   0.0000   1.0079
+    211    2 O            2.974000      8.762000     24.152000   0.0000  15.9994
+    212    3 H            2.854000      9.488000     23.541000   0.0000   1.0079
+    213    3 H            2.664000      7.992000     23.675000   0.0000   1.0079
+    214    2 O            5.441000      2.106000     27.535000   0.0000  15.9994
+    215    3 H            4.997000      2.887000     27.203000   0.0000   1.0079
+    216    3 H            5.999000      2.429000     28.242000   0.0000   1.0079
+    217    2 O            8.557000      1.727000     22.415000   0.0000  15.9994
+    218    3 H            7.932000      1.723000     23.141000   0.0000   1.0079
+    219    3 H            8.470000      0.860000     22.019000   0.0000   1.0079
+    220    2 O            7.478000      2.650000     29.394000   0.0000  15.9994
+    221    3 H            7.775000      3.557000     29.313000   0.0000   1.0079
+    222    3 H            8.027000      2.162000     28.780000   0.0000   1.0079
+    223    2 O            5.232000      7.229000     25.263000   0.0000  15.9994
+    224    3 H            5.006000      7.013000     26.168000   0.0000   1.0079
+    225    3 H            4.451000      7.662000     24.917000   0.0000   1.0079
+    226    2 O            0.105000      2.462000     28.115000   0.0000  15.9994
+    227    3 H           -0.184000      3.032000     28.828000   0.0000   1.0079
+    228    3 H            0.849000      1.982000     28.478000   0.0000   1.0079
+    229    2 O            0.292000      6.404000     19.326000   0.0000  15.9994
+    230    3 H            0.209000      7.347000     19.467000   0.0000   1.0079
+    231    3 H           -0.060000      6.261000     18.447000   0.0000   1.0079
+    232    2 O            8.092000      5.138000     28.393000   0.0000  15.9994
+    233    3 H            8.095000      4.697000     27.543000   0.0000   1.0079
+    234    3 H            8.987000      5.459000     28.500000   0.0000   1.0079
+    235    2 O            3.942000      5.020000     27.352000   0.0000  15.9994
+    236    3 H            3.602000      5.498000     28.109000   0.0000   1.0079
+    237    3 H            3.180000      4.567000     26.992000   0.0000   1.0079
+    238    2 O            8.154000      6.139000     21.383000   0.0000  15.9994
+    239    3 H            8.275000      6.098000     22.332000   0.0000   1.0079
+    240    3 H            7.768000      7.001000     21.228000   0.0000   1.0079
+    241    2 O            7.166000      8.449000     20.782000   0.0000  15.9994
+    242    3 H            6.597000      8.001000     20.155000   0.0000   1.0079
+    243    3 H            7.875000      8.808000     20.248000   0.0000   1.0079
+    244    2 O            1.256000      3.942000     26.268000   0.0000  15.9994
+    245    3 H            0.971000      3.578000     27.106000   0.0000   1.0079
+    246    3 H            1.194000      3.210000     25.655000   0.0000   1.0079
+    247    2 O            0.749000      9.078000     20.228000   0.0000  15.9994
+    248    3 H            1.619000      9.361000     20.512000   0.0000   1.0079
+    249    3 H            0.259000      9.892000     20.113000   0.0000   1.0079
+    250    2 O            3.814000      0.809000     24.821000   0.0000  15.9994
+    251    3 H            3.686000      0.801000     25.770000   0.0000   1.0079
+    252    3 H            2.990000      1.148000     24.470000   0.0000   1.0079
+    253    2 O            7.642000      6.295000     24.257000   0.0000  15.9994
+    254    3 H            6.934000      6.764000     24.698000   0.0000   1.0079
+    255    3 H            7.926000      5.637000     24.891000   0.0000   1.0079
+    256    2 O            5.846000      4.603000     21.632000   0.0000  15.9994
+    257    3 H            6.695000      5.040000     21.566000   0.0000   1.0079
+    258    3 H            5.479000      4.915000     22.459000   0.0000   1.0079
+    259    2 O            3.439000      8.289000     20.789000   0.0000  15.9994
+    260    3 H            3.520000      7.342000     20.900000   0.0000   1.0079
+    261    3 H            4.331000      8.620000     20.895000   0.0000   1.0079
+    262    2 O            5.672000      6.926000     19.025000   0.0000  15.9994
+    263    3 H            5.471000      6.063000     19.387000   0.0000   1.0079
+    264    3 H            5.502000      6.840000     18.087000   0.0000   1.0079
+    265    2 O            4.471000      4.027000     19.013000   0.0000  15.9994
+    266    3 H            4.773000      4.033000     18.105000   0.0000   1.0079
+    267    3 H            5.210000      3.676000     19.510000   0.0000   1.0079
+    268    2 O            7.689000      2.970000     19.999000   0.0000  15.9994
+    269    3 H            7.341000      2.292000     19.419000   0.0000   1.0079
+    270    3 H            7.891000      2.509000     20.813000   0.0000   1.0079
+    271    2 O            1.030000      9.499000     26.395000   0.0000  15.9994
+    272    3 H            0.375000      9.230000     25.751000   0.0000   1.0079
+    273    3 H            1.868000      9.389000     25.945000   0.0000   1.0079
+    274    2 O            0.244000      6.709000     22.338000   0.0000  15.9994
+    275    3 H           -0.660000      6.972000     22.163000   0.0000   1.0079
+    276    3 H            0.728000      6.980000     21.558000   0.0000   1.0079
+    277    2 O            2.786000      5.765000     20.247000   0.0000  15.9994
+    278    3 H            3.495000      5.344000     19.762000   0.0000   1.0079
+    279    3 H            2.070000      5.833000     19.615000   0.0000   1.0079
+    280    2 O            2.434000      1.819000     19.287000   0.0000  15.9994
+    281    3 H            3.157000      2.360000     19.606000   0.0000   1.0079
+    282    3 H            2.706000      1.545000     18.412000   0.0000   1.0079
+    283    2 O            2.123000      1.070000     29.190000   0.0000  15.9994
+    284    3 H            2.771000      0.519000     28.749000   0.0000   1.0079
+    285    3 H            2.543000      1.324000     30.011000   0.0000   1.0079
+    286    2 O            1.858000      1.858000     22.881000   0.0000  15.9994
+    287    3 H            2.616000      1.971000     22.307000   0.0000   1.0079
+    288    3 H            1.396000      2.695000     22.835000   0.0000   1.0079
+    289    2 O            4.231000      2.385000     21.421000   0.0000  15.9994
+    290    3 H            4.760000      1.598000     21.292000   0.0000   1.0079
+    291    3 H            4.864000      3.064000     21.655000   0.0000   1.0079
+    292    2 O            6.425000      2.122000     24.476000   0.0000  15.9994
+    293    3 H            5.795000      1.421000     24.643000   0.0000   1.0079
+    294    3 H            5.885000      2.883000     24.259000   0.0000   1.0079
+    295    2 O            0.579000      8.486000     10.279000   0.0000  15.9994
+    296    3 H            1.150000      7.718000     10.280000   0.0000   1.0079
+    297    3 H            0.579000      8.785000      9.370000   0.0000   1.0079
+    298    2 O            1.821000      3.894000     12.066000   0.0000  15.9994
+    299    3 H            1.641000      2.997000     12.346000   0.0000   1.0079
+    300    3 H            1.419000      4.442000     12.741000   0.0000   1.0079
+    301    2 O            2.440000      6.391000     10.674000   0.0000  15.9994
+    302    3 H            3.121000      6.654000     11.293000   0.0000   1.0079
+    303    3 H            2.124000      5.551000     11.008000   0.0000   1.0079
+    304    2 O            6.632000      7.437000      9.762000   0.0000  15.9994
+    305    3 H            7.140000      7.935000     10.402000   0.0000   1.0079
+    306    3 H            7.163000      6.661000      9.585000   0.0000   1.0079
+    307    2 O            4.916000      2.077000     14.028000   0.0000  15.9994
+    308    3 H            4.918000      2.594000     13.222000   0.0000   1.0079
+    309    3 H            4.086000      1.600000     14.005000   0.0000   1.0079
+    310    2 O            4.597000      3.788000     12.035000   0.0000  15.9994
+    311    3 H            4.939000      4.632000     11.740000   0.0000   1.0079
+    312    3 H            3.659000      3.936000     12.151000   0.0000   1.0079
+    313    2 O            8.280000      1.276000      8.359000   0.0000  15.9994
+    314    3 H            8.588000      0.721000      7.643000   0.0000   1.0079
+    315    3 H            7.350000      1.411000      8.177000   0.0000   1.0079
+    316    2 O            6.274000      9.868000      7.877000   0.0000  15.9994
+    317    3 H            5.870000      9.155000      7.382000   0.0000   1.0079
+    318    3 H            6.360000      9.523000      8.766000   0.0000   1.0079
+    319    2 O            4.987000      6.642000     11.657000   0.0000  15.9994
+    320    3 H            5.538000      6.752000     10.883000   0.0000   1.0079
+    321    3 H            5.501000      7.016000     12.373000   0.0000   1.0079
+    322    2 O            5.441000      2.106000      8.760000   0.0000  15.9994
+    323    3 H            4.997000      2.887000      8.429000   0.0000   1.0079
+    324    3 H            5.999000      2.429000      9.468000   0.0000   1.0079
+    325    2 O            7.478000      2.650000     10.619000   0.0000  15.9994
+    326    3 H            7.775000      3.557000     10.539000   0.0000   1.0079
+    327    3 H            8.027000      2.162000     10.005000   0.0000   1.0079
+    328    2 O            5.232000      7.229000      6.489000   0.0000  15.9994
+    329    3 H            5.006000      7.013000      7.393000   0.0000   1.0079
+    330    3 H            4.451000      7.662000      6.143000   0.0000   1.0079
+    331    2 O            7.672000      8.128000     17.155000   0.0000  15.9994
+    332    3 H            7.576000      7.187000     17.005000   0.0000   1.0079
+    333    3 H            8.515000      8.349000     16.759000   0.0000   1.0079
+    334    2 O            2.803000      4.539000     15.308000   0.0000  15.9994
+    335    3 H            2.409000      5.386000     15.515000   0.0000   1.0079
+    336    3 H            2.115000      3.902000     15.499000   0.0000   1.0079
+    337    2 O            0.105000      2.462000      9.341000   0.0000  15.9994
+    338    3 H           -0.184000      3.032000     10.053000   0.0000   1.0079
+    339    3 H            0.849000      1.982000      9.704000   0.0000   1.0079
+    340    2 O            8.092000      5.138000      9.618000   0.0000  15.9994
+    341    3 H            8.095000      4.697000      8.769000   0.0000   1.0079
+    342    3 H            8.987000      5.459000      9.725000   0.0000   1.0079
+    343    2 O            3.942000      5.020000      8.578000   0.0000  15.9994
+    344    3 H            3.602000      5.498000      9.334000   0.0000   1.0079
+    345    3 H            3.180000      4.567000      8.218000   0.0000   1.0079
+    346    2 O            8.392000      9.198000     11.365000   0.0000  15.9994
+    347    3 H            8.759000      8.724000     12.111000   0.0000   1.0079
+    348    3 H            8.203000     10.072000     11.706000   0.0000   1.0079
+    349    2 O            1.256000      3.942000      7.494000   0.0000  15.9994
+    350    3 H            0.971000      3.578000      8.332000   0.0000   1.0079
+    351    3 H            1.194000      3.210000      6.880000   0.0000   1.0079
+    352    2 O            6.182000      8.239000     13.683000   0.0000  15.9994
+    353    3 H            5.878000      9.118000     13.908000   0.0000   1.0079
+    354    3 H            7.137000      8.299000     13.719000   0.0000   1.0079
+    355    2 O            2.239000      9.079000     14.830000   0.0000  15.9994
+    356    3 H            1.880000      9.744000     15.418000   0.0000   1.0079
+    357    3 H            1.944000      8.247000     15.202000   0.0000   1.0079
+    358    2 O            5.440000      9.537000     17.714000   0.0000  15.9994
+    359    3 H            5.140000      9.683000     16.817000   0.0000   1.0079
+    360    3 H            6.211000      8.978000     17.622000   0.0000   1.0079
+    361    2 O            0.814000      2.568000     15.508000   0.0000  15.9994
+    362    3 H            0.099000      2.768000     16.113000   0.0000   1.0079
+    363    3 H            1.233000      1.792000     15.879000   0.0000   1.0079
+    364    2 O            2.999000      8.254000     18.145000   0.0000  15.9994
+    365    3 H            3.039000      7.955000     19.053000   0.0000   1.0079
+    366    3 H            3.853000      8.654000     17.986000   0.0000   1.0079
+    367    2 O            4.939000      6.833000     16.112000   0.0000  15.9994
+    368    3 H            4.409000      6.342000     15.485000   0.0000   1.0079
+    369    3 H            5.608000      7.261000     15.578000   0.0000   1.0079
+    370    2 O            5.427000      3.799000     16.192000   0.0000  15.9994
+    371    3 H            5.332000      3.181000     15.467000   0.0000   1.0079
+    372    3 H            4.846000      4.526000     15.965000   0.0000   1.0079
+    373    2 O            8.193000      2.356000     13.225000   0.0000  15.9994
+    374    3 H            7.744000      2.379000     12.379000   0.0000   1.0079
+    375    3 H            7.559000      1.958000     13.822000   0.0000   1.0079
+    376    2 O            7.702000      5.526000     16.487000   0.0000  15.9994
+    377    3 H            8.292000      5.217000     17.175000   0.0000   1.0079
+    378    3 H            6.884000      5.054000     16.643000   0.0000   1.0079
+    379    2 O            1.030000      9.499000      7.621000   0.0000  15.9994
+    380    3 H            0.375000      9.230000      6.977000   0.0000   1.0079
+    381    3 H            1.868000      9.389000      7.171000   0.0000   1.0079
+    382    2 O            2.067000      9.884000     12.161000   0.0000  15.9994
+    383    3 H            2.435000      9.797000     13.041000   0.0000   1.0079
+    384    3 H            1.498000      9.121000     12.062000   0.0000   1.0079
+    385    2 O            1.619000      6.795000     16.067000   0.0000  15.9994
+    386    3 H            0.725000      6.762000     16.406000   0.0000   1.0079
+    387    3 H            2.159000      6.994000     16.832000   0.0000   1.0079
+    388    2 O            2.123000      1.070000     10.415000   0.0000  15.9994
+    389    3 H            2.771000      0.519000      9.975000   0.0000   1.0079
+    390    3 H            2.543000      1.324000     11.237000   0.0000   1.0079
+    391    2 O            1.876000      1.225000     13.158000   0.0000  15.9994
+    392    3 H            1.528000      1.682000     13.924000   0.0000   1.0079
+    393    3 H            1.545000      0.331000     13.240000   0.0000   1.0079
+    394    2 O            2.548000      0.753000     16.433000   0.0000  15.9994
+    395    3 H            3.097000      0.572000     15.670000   0.0000   1.0079
+    396    3 H            2.614000     -0.038000     16.969000   0.0000   1.0079
+    397    2 O            8.400000      3.972000      7.097000   0.0000  15.9994
+    398    3 H            7.587000      3.598000      6.756000   0.0000   1.0079
+    399    3 H            8.904000      3.217000      7.399000   0.0000   1.0079
+    400    2 O            6.550000      1.401000     18.137000   0.0000  15.9994
+    401    3 H            6.269000      1.904000     17.373000   0.0000   1.0079
+    402    3 H            6.932000      0.603000     17.771000   0.0000   1.0079
+    403    2 O            4.186000     -3.815000     29.581000   0.0000  15.9994
+    404    3 H            4.489000     -4.705000     29.402000   0.0000   1.0079
+    405    3 H            4.931000     -3.258000     29.353000   0.0000   1.0079
+    406    2 O            0.671000     -5.900000     21.675000   0.0000  15.9994
+    407    3 H            0.294000     -5.411000     20.944000   0.0000   1.0079
+    408    3 H            0.928000     -5.227000     22.306000   0.0000   1.0079
+    409    2 O            6.742000     -5.220000     28.816000   0.0000  15.9994
+    410    3 H            6.445000     -5.825000     28.136000   0.0000   1.0079
+    411    3 H            7.692000     -5.182000     28.705000   0.0000   1.0079
+    412    2 O            1.858000     -5.141000     26.370000   0.0000  15.9994
+    413    3 H            1.450000     -4.999000     25.515000   0.0000   1.0079
+    414    3 H            2.749000     -5.425000     26.167000   0.0000   1.0079
+    415    2 O            6.130000     -0.926000     24.482000   0.0000  15.9994
+    416    3 H            5.954000     -1.843000     24.269000   0.0000   1.0079
+    417    3 H            5.275000     -0.567000     24.722000   0.0000   1.0079
+    418    2 O            4.710000     -6.329000     23.054000   0.0000  15.9994
+    419    3 H            3.937000     -6.870000     22.894000   0.0000   1.0079
+    420    3 H            5.440000     -6.849000     22.716000   0.0000   1.0079
+    421    2 O            4.754000     -6.661000     26.692000   0.0000  15.9994
+    422    3 H            5.272000     -7.465000     26.638000   0.0000   1.0079
+    423    3 H            4.303000     -6.724000     27.534000   0.0000   1.0079
+    424    2 O            7.913000     -8.309000     24.349000   0.0000  15.9994
+    425    3 H            8.369000     -7.498000     24.575000   0.0000   1.0079
+    426    3 H            7.562000     -8.627000     25.181000   0.0000   1.0079
+    427    2 O            1.117000     -0.483000     20.794000   0.0000  15.9994
+    428    3 H            1.476000      0.115000     20.140000   0.0000   1.0079
+    429    3 H            0.976000      0.063000     21.568000   0.0000   1.0079
+    430    2 O            7.133000     -3.100000     21.612000   0.0000  15.9994
+    431    3 H            7.124000     -2.367000     20.996000   0.0000   1.0079
+    432    3 H            6.213000     -3.347000     21.704000   0.0000   1.0079
+    433    2 O            2.734000     -7.879000     22.356000   0.0000  15.9994
+    434    3 H            2.127000     -7.139000     22.366000   0.0000   1.0079
+    435    3 H            3.209000     -7.789000     21.530000   0.0000   1.0079
+    436    2 O            8.761000     -0.519000     24.969000   0.0000  15.9994
+    437    3 H            9.015000     -0.557000     24.047000   0.0000   1.0079
+    438    3 H            7.812000     -0.646000     24.962000   0.0000   1.0079
+    439    2 O            4.745000     -7.918000     20.105000   0.0000  15.9994
+    440    3 H            5.511000     -8.030000     20.668000   0.0000   1.0079
+    441    3 H            4.822000     -8.614000     19.453000   0.0000   1.0079
+    442    2 O            4.241000     -0.336000     27.892000   0.0000  15.9994
+    443    3 H            4.977000     -0.884000     28.163000   0.0000   1.0079
+    444    3 H            4.625000      0.530000     27.753000   0.0000   1.0079
+    445    2 O            1.125000     -4.268000     23.766000   0.0000  15.9994
+    446    3 H            0.199000     -4.026000     23.757000   0.0000   1.0079
+    447    3 H            1.591000     -3.441000     23.645000   0.0000   1.0079
+    448    2 O            7.351000     -1.163000     19.715000   0.0000  15.9994
+    449    3 H            8.144000     -0.874000     19.263000   0.0000   1.0079
+    450    3 H            6.831000     -1.593000     19.036000   0.0000   1.0079
+    451    2 O            7.869000     -5.942000     19.579000   0.0000  15.9994
+    452    3 H            7.764000     -6.557000     20.305000   0.0000   1.0079
+    453    3 H            7.701000     -6.466000     18.795000   0.0000   1.0079
+    454    2 O            6.777000     -7.921000     22.079000   0.0000  15.9994
+    455    3 H            7.198000     -8.087000     22.923000   0.0000   1.0079
+    456    3 H            6.902000     -8.731000     21.585000   0.0000   1.0079
+    457    2 O            3.494000     -5.444000     19.846000   0.0000  15.9994
+    458    3 H            3.931000     -4.901000     20.502000   0.0000   1.0079
+    459    3 H            3.979000     -6.269000     19.856000   0.0000   1.0079
+    460    2 O            0.708000     -2.655000     27.298000   0.0000  15.9994
+    461    3 H            1.039000     -3.523000     27.066000   0.0000   1.0079
+    462    3 H            1.137000     -2.449000     28.129000   0.0000   1.0079
+    463    2 O            5.305000     -4.324000     24.958000   0.0000  15.9994
+    464    3 H            5.004000     -4.447000     25.859000   0.0000   1.0079
+    465    3 H            5.198000     -5.183000     24.550000   0.0000   1.0079
+    466    2 O            6.557000     -1.851000     28.953000   0.0000  15.9994
+    467    3 H            7.074000     -2.462000     28.428000   0.0000   1.0079
+    468    3 H            7.207000     -1.348000     29.444000   0.0000   1.0079
+    469    2 O            1.236000     -0.748000     25.378000   0.0000  15.9994
+    470    3 H            1.068000     -1.381000     26.076000   0.0000   1.0079
+    471    3 H            0.369000     -0.542000     25.027000   0.0000   1.0079
+    472    2 O            2.842000     -2.054000     22.823000   0.0000  15.9994
+    473    3 H            2.317000     -1.673000     22.119000   0.0000   1.0079
+    474    3 H            2.766000     -1.429000     23.544000   0.0000   1.0079
+    475    2 O            5.441000     -0.106000     21.698000   0.0000  15.9994
+    476    3 H            6.173000     -0.390000     21.150000   0.0000   1.0079
+    477    3 H            5.701000     -0.345000     22.588000   0.0000   1.0079
+    478    2 O            4.603000     -3.990000     21.702000   0.0000  15.9994
+    479    3 H            3.974000     -3.521000     22.251000   0.0000   1.0079
+    480    3 H            4.717000     -4.835000     22.137000   0.0000   1.0079
+    481    2 O            4.206000     -7.849000     10.611000   0.0000  15.9994
+    482    3 H            3.375000     -8.104000     11.011000   0.0000   1.0079
+    483    3 H            4.814000     -7.778000     11.347000   0.0000   1.0079
+    484    2 O            4.186000     -3.815000     10.807000   0.0000  15.9994
+    485    3 H            4.489000     -4.705000     10.628000   0.0000   1.0079
+    486    3 H            4.931000     -3.258000     10.579000   0.0000   1.0079
+    487    2 O            6.166000     -7.058000     12.205000   0.0000  15.9994
+    488    3 H            5.833000     -6.431000     12.847000   0.0000   1.0079
+    489    3 H            6.343000     -6.532000     11.425000   0.0000   1.0079
+    490    2 O            5.378000     -5.090000     14.020000   0.0000  15.9994
+    491    3 H            5.995000     -4.415000     13.739000   0.0000   1.0079
+    492    3 H            4.517000     -4.681000     13.929000   0.0000   1.0079
+    493    2 O            6.742000     -5.220000     10.041000   0.0000  15.9994
+    494    3 H            6.445000     -5.825000      9.362000   0.0000   1.0079
+    495    3 H            7.692000     -5.182000      9.930000   0.0000   1.0079
+    496    2 O            5.834000     -5.482000     16.692000   0.0000  15.9994
+    497    3 H            4.937000     -5.258000     16.939000   0.0000   1.0079
+    498    3 H            5.859000     -5.358000     15.743000   0.0000   1.0079
+    499    2 O            4.661000     -8.610000     15.268000   0.0000  15.9994
+    500    3 H            4.522000     -7.738000     15.637000   0.0000   1.0079
+    501    3 H            3.779000     -8.953000     15.123000   0.0000   1.0079
+    502    2 O            6.459000     -2.668000     17.476000   0.0000  15.9994
+    503    3 H            6.431000     -2.264000     16.609000   0.0000   1.0079
+    504    3 H            6.295000     -3.597000     17.313000   0.0000   1.0079
+    505    2 O            0.613000     -6.841000     11.185000   0.0000  15.9994
+    506    3 H            0.691000     -6.706000     10.240000   0.0000   1.0079
+    507    3 H            1.227000     -7.549000     11.378000   0.0000   1.0079
+    508    2 O            1.858000     -5.141000      7.596000   0.0000  15.9994
+    509    3 H            1.450000     -4.999000      6.741000   0.0000   1.0079
+    510    3 H            2.749000     -5.425000      7.393000   0.0000   1.0079
+    511    2 O            0.669000     -5.799000     13.724000   0.0000  15.9994
+    512    3 H            0.832000     -6.269000     12.906000   0.0000   1.0079
+    513    3 H            1.134000     -6.307000     14.389000   0.0000   1.0079
+    514    2 O            2.243000     -6.424000     15.884000   0.0000  15.9994
+    515    3 H            1.858000     -7.065000     16.482000   0.0000   1.0079
+    516    3 H            2.554000     -5.720000     16.453000   0.0000   1.0079
+    517    2 O            4.754000     -6.661000      7.918000   0.0000  15.9994
+    518    3 H            5.272000     -7.465000      7.863000   0.0000   1.0079
+    519    3 H            4.303000     -6.724000      8.759000   0.0000   1.0079
+    520    2 O            1.101000     -2.218000     16.494000   0.0000  15.9994
+    521    3 H            1.210000     -3.158000     16.354000   0.0000   1.0079
+    522    3 H            0.449000     -1.952000     15.846000   0.0000   1.0079
+    523    2 O            8.761000     -0.519000      6.195000   0.0000  15.9994
+    524    3 H            9.015000     -0.557000      5.273000   0.0000   1.0079
+    525    3 H            7.812000     -0.646000      6.187000   0.0000   1.0079
+    526    2 O            4.241000     -0.336000      9.118000   0.0000  15.9994
+    527    3 H            4.977000     -0.884000      9.388000   0.0000   1.0079
+    528    3 H            4.625000      0.530000      8.978000   0.0000   1.0079
+    529    2 O            3.247000     -1.151000     18.306000   0.0000  15.9994
+    530    3 H            4.048000     -0.830000     18.720000   0.0000   1.0079
+    531    3 H            2.732000     -1.512000     19.028000   0.0000   1.0079
+    532    2 O            8.020000     -7.257000     16.783000   0.0000  15.9994
+    533    3 H            7.255000     -6.688000     16.699000   0.0000   1.0079
+    534    3 H            8.202000     -7.549000     15.890000   0.0000   1.0079
+    535    2 O            8.599000     -7.523000     13.846000   0.0000  15.9994
+    536    3 H            9.017000     -6.679000     13.674000   0.0000   1.0079
+    537    3 H            7.680000     -7.385000     13.617000   0.0000   1.0079
+    538    2 O            6.449000     -1.217000     14.962000   0.0000  15.9994
+    539    3 H            5.911000     -0.493000     14.643000   0.0000   1.0079
+    540    3 H            6.703000     -1.694000     14.171000   0.0000   1.0079
+    541    2 O            0.708000     -2.655000      8.524000   0.0000  15.9994
+    542    3 H            1.039000     -3.523000      8.292000   0.0000   1.0079
+    543    3 H            1.137000     -2.449000      9.354000   0.0000   1.0079
+    544    2 O            1.197000     -1.788000     11.262000   0.0000  15.9994
+    545    3 H            0.760000     -1.608000     12.094000   0.0000   1.0079
+    546    3 H            1.765000     -1.030000     11.120000   0.0000   1.0079
+    547    2 O            3.483000     -4.377000     17.323000   0.0000  15.9994
+    548    3 H            3.440000     -4.748000     18.205000   0.0000   1.0079
+    549    3 H            3.614000     -3.439000     17.463000   0.0000   1.0079
+    550    2 O            7.183000     -2.821000     12.924000   0.0000  15.9994
+    551    3 H            6.942000     -2.554000     12.037000   0.0000   1.0079
+    552    3 H            8.123000     -2.651000     12.979000   0.0000   1.0079
+    553    2 O            3.321000     -1.431000     14.443000   0.0000  15.9994
+    554    3 H            2.727000     -1.562000     15.182000   0.0000   1.0079
+    555    3 H            3.314000     -2.267000     13.977000   0.0000   1.0079
+    556    2 O            2.953000     -4.065000     13.394000   0.0000  15.9994
+    557    3 H            2.226000     -4.684000     13.326000   0.0000   1.0079
+    558    3 H            3.014000     -3.671000     12.524000   0.0000   1.0079
+    559    2 O            6.557000     -1.851000     10.179000   0.0000  15.9994
+    560    3 H            7.074000     -2.462000      9.654000   0.0000   1.0079
+    561    3 H            7.207000     -1.348000     10.670000   0.0000   1.0079
+    562    2 O            1.236000     -0.748000      6.603000   0.0000  15.9994
+    563    3 H            1.068000     -1.381000      7.302000   0.0000   1.0079
+    564    3 H            0.369000     -0.542000      6.253000   0.0000   1.0079
+    565    2 O           -6.717000      8.835000     26.627000   0.0000  15.9994
+    566    3 H           -6.797000      7.921000     26.356000   0.0000   1.0079
+    567    3 H           -7.130000      9.332000     25.921000   0.0000   1.0079
+    568    2 O           -4.331000      3.591000     25.674000   0.0000  15.9994
+    569    3 H           -3.510000      3.101000     25.717000   0.0000   1.0079
+    570    3 H           -4.298000      4.181000     26.428000   0.0000   1.0079
+    571    2 O           -4.095000      5.531000     28.447000   0.0000  15.9994
+    572    3 H           -4.799000      5.820000     29.028000   0.0000   1.0079
+    573    3 H           -3.734000      6.341000     28.087000   0.0000   1.0079
+    574    2 O           -1.026000      4.977000     28.838000   0.0000  15.9994
+    575    3 H           -1.974000      5.010000     28.970000   0.0000   1.0079
+    576    3 H           -0.701000      5.790000     29.223000   0.0000   1.0079
+    577    2 O           -2.318000      1.396000     19.695000   0.0000  15.9994
+    578    3 H           -2.631000      1.489000     20.595000   0.0000   1.0079
+    579    3 H           -1.557000      1.974000     19.644000   0.0000   1.0079
+    580    2 O           -6.313000      7.235000     23.862000   0.0000  15.9994
+    581    3 H           -6.912000      7.959000     23.678000   0.0000   1.0079
+    582    3 H           -5.765000      7.173000     23.080000   0.0000   1.0079
+    583    2 O           -7.706000      5.872000     25.892000   0.0000  15.9994
+    584    3 H           -7.313000      6.189000     25.079000   0.0000   1.0079
+    585    3 H           -7.344000      4.993000     26.007000   0.0000   1.0079
+    586    2 O           -5.129000      7.207000     21.286000   0.0000  15.9994
+    587    3 H           -4.241000      7.519000     21.111000   0.0000   1.0079
+    588    3 H           -5.159000      6.334000     20.894000   0.0000   1.0079
+    589    2 O           -2.858000      8.518000     20.754000   0.0000  15.9994
+    590    3 H           -2.941000      8.950000     19.904000   0.0000   1.0079
+    591    3 H           -2.138000      8.978000     21.187000   0.0000   1.0079
+    592    2 O           -3.101000      4.016000     22.841000   0.0000  15.9994
+    593    3 H           -3.729000      4.121000     22.127000   0.0000   1.0079
+    594    3 H           -3.596000      4.236000     23.630000   0.0000   1.0079
+    595    2 O           -7.101000      3.020000     25.696000   0.0000  15.9994
+    596    3 H           -7.224000      3.039000     24.747000   0.0000   1.0079
+    597    3 H           -6.152000      3.068000     25.816000   0.0000   1.0079
+    598    2 O           -4.008000      9.175000     26.545000   0.0000  15.9994
+    599    3 H           -4.949000      9.190000     26.720000   0.0000   1.0079
+    600    3 H           -3.693000      8.388000     26.991000   0.0000   1.0079
+    601    2 O           -5.623000      1.737000     21.554000   0.0000  15.9994
+    602    3 H           -5.343000      0.894000     21.910000   0.0000   1.0079
+    603    3 H           -6.396000      1.970000     22.068000   0.0000   1.0079
+    604    2 O           -4.796000      4.293000     20.617000   0.0000  15.9994
+    605    3 H           -4.377000      4.106000     19.777000   0.0000   1.0079
+    606    3 H           -5.102000      3.441000     20.927000   0.0000   1.0079
+    607    2 O           -1.297000      9.205000     24.315000   0.0000  15.9994
+    608    3 H           -1.672000      8.438000     23.883000   0.0000   1.0079
+    609    3 H           -2.026000      9.588000     24.802000   0.0000   1.0079
+    610    2 O           -2.021000      7.431000     27.615000   0.0000  15.9994
+    611    3 H           -1.498000      6.937000     26.984000   0.0000   1.0079
+    612    3 H           -1.435000      7.566000     28.360000   0.0000   1.0079
+    613    2 O           -2.531000      6.688000     23.555000   0.0000  15.9994
+    614    3 H           -2.036000      6.455000     24.339000   0.0000   1.0079
+    615    3 H           -2.730000      5.850000     23.138000   0.0000   1.0079
+    616    2 O           -1.103000      5.324000     26.088000   0.0000  15.9994
+    617    3 H           -1.213000      5.170000     27.027000   0.0000   1.0079
+    618    3 H           -0.342000      4.797000     25.846000   0.0000   1.0079
+    619    2 O           -0.214000      3.155000     19.329000   0.0000  15.9994
+    620    3 H            0.711000      3.023000     19.121000   0.0000   1.0079
+    621    3 H           -0.236000      3.235000     20.283000   0.0000   1.0079
+    622    2 O           -0.140000      3.926000     21.955000   0.0000  15.9994
+    623    3 H           -0.935000      3.861000     22.484000   0.0000   1.0079
+    624    3 H            0.064000      4.861000     21.943000   0.0000   1.0079
+    625    2 O           -3.708000      2.256000     28.404000   0.0000  15.9994
+    626    3 H           -3.267000      2.201000     27.557000   0.0000   1.0079
+    627    3 H           -3.977000      3.172000     28.476000   0.0000   1.0079
+    628    2 O           -1.844000      1.888000     26.415000   0.0000  15.9994
+    629    3 H           -1.905000      0.944000     26.268000   0.0000   1.0079
+    630    3 H           -1.065000      1.996000     26.961000   0.0000   1.0079
+    631    2 O           -5.872000      0.637000     27.109000   0.0000  15.9994
+    632    3 H           -5.269000      1.209000     27.584000   0.0000   1.0079
+    633    3 H           -6.613000      1.201000     26.887000   0.0000   1.0079
+    634    2 O           -2.729000      1.039000     22.384000   0.0000  15.9994
+    635    3 H           -2.534000      1.937000     22.650000   0.0000   1.0079
+    636    3 H           -3.516000      0.807000     22.877000   0.0000   1.0079
+    637    2 O           -6.717000      8.835000      7.852000   0.0000  15.9994
+    638    3 H           -6.797000      7.921000      7.582000   0.0000   1.0079
+    639    3 H           -7.130000      9.332000      7.146000   0.0000   1.0079
+    640    2 O           -4.331000      3.591000      6.900000   0.0000  15.9994
+    641    3 H           -3.510000      3.101000      6.943000   0.0000   1.0079
+    642    3 H           -4.298000      4.181000      7.653000   0.0000   1.0079
+    643    2 O           -0.041000      5.608000     13.464000   0.0000  15.9994
+    644    3 H           -0.746000      5.996000     12.946000   0.0000   1.0079
+    645    3 H            0.225000      6.303000     14.067000   0.0000   1.0079
+    646    2 O           -4.095000      5.531000      9.673000   0.0000  15.9994
+    647    3 H           -4.799000      5.820000     10.253000   0.0000   1.0079
+    648    3 H           -3.734000      6.341000      9.313000   0.0000   1.0079
+    649    2 O           -1.026000      4.977000     10.064000   0.0000  15.9994
+    650    3 H           -1.974000      5.010000     10.195000   0.0000   1.0079
+    651    3 H           -0.701000      5.790000     10.449000   0.0000   1.0079
+    652    2 O           -4.634000      7.082000     13.016000   0.0000  15.9994
+    653    3 H           -5.047000      7.907000     13.270000   0.0000   1.0079
+    654    3 H           -5.366000      6.496000     12.823000   0.0000   1.0079
+    655    2 O           -1.108000      6.133000     16.898000   0.0000  15.9994
+    656    3 H           -1.724000      6.641000     16.369000   0.0000   1.0079
+    657    3 H           -1.429000      5.233000     16.840000   0.0000   1.0079
+    658    2 O           -4.046000      6.193000     15.494000   0.0000  15.9994
+    659    3 H           -4.897000      5.894000     15.815000   0.0000   1.0079
+    660    3 H           -4.206000      6.438000     14.582000   0.0000   1.0079
+    661    2 O           -6.951000      7.694000     17.593000   0.0000  15.9994
+    662    3 H           -6.626000      6.860000     17.254000   0.0000   1.0079
+    663    3 H           -6.163000      8.216000     17.741000   0.0000   1.0079
+    664    2 O           -7.706000      5.872000      7.118000   0.0000  15.9994
+    665    3 H           -7.313000      6.189000      6.305000   0.0000   1.0079
+    666    3 H           -7.344000      4.993000      7.232000   0.0000   1.0079
+    667    2 O           -6.658000      3.916000     10.625000   0.0000  15.9994
+    668    3 H           -6.641000      4.367000     11.469000   0.0000   1.0079
+    669    3 H           -6.906000      3.016000     10.839000   0.0000   1.0079
+    670    2 O           -3.231000      1.329000     16.464000   0.0000  15.9994
+    671    3 H           -2.906000      0.598000     16.990000   0.0000   1.0079
+    672    3 H           -3.195000      1.010000     15.562000   0.0000   1.0079
+    673    2 O           -6.467000      5.061000     13.258000   0.0000  15.9994
+    674    3 H           -6.099000      4.240000     13.586000   0.0000   1.0079
+    675    3 H           -7.327000      5.121000     13.673000   0.0000   1.0079
+    676    2 O           -2.300000      3.931000     14.324000   0.0000  15.9994
+    677    3 H           -2.803000      4.672000     14.664000   0.0000   1.0079
+    678    3 H           -1.484000      4.320000     14.008000   0.0000   1.0079
+    679    2 O           -4.008000      9.175000      7.770000   0.0000  15.9994
+    680    3 H           -4.949000      9.190000      7.945000   0.0000   1.0079
+    681    3 H           -3.693000      8.388000      8.217000   0.0000   1.0079
+    682    2 O           -4.465000      8.639000     17.880000   0.0000  15.9994
+    683    3 H           -3.883000      7.885000     17.792000   0.0000   1.0079
+    684    3 H           -4.289000      9.170000     17.103000   0.0000   1.0079
+    685    2 O           -5.501000      9.537000     13.806000   0.0000  15.9994
+    686    3 H           -6.027000     10.061000     13.203000   0.0000   1.0079
+    687    3 H           -5.157000     10.170000     14.437000   0.0000   1.0079
+    688    2 O           -6.253000      5.142000     16.721000   0.0000  15.9994
+    689    3 H           -6.942000      4.480000     16.656000   0.0000   1.0079
+    690    3 H           -5.532000      4.696000     17.165000   0.0000   1.0079
+    691    2 O           -1.907000      8.352000     15.174000   0.0000  15.9994
+    692    3 H           -2.138000      8.124000     14.274000   0.0000   1.0079
+    693    3 H           -1.646000      9.272000     15.129000   0.0000   1.0079
+    694    2 O           -3.468000      3.578000     17.952000   0.0000  15.9994
+    695    3 H           -2.591000      3.586000     18.336000   0.0000   1.0079
+    696    3 H           -3.456000      2.841000     17.341000   0.0000   1.0079
+    697    2 O           -2.021000      7.431000      8.841000   0.0000  15.9994
+    698    3 H           -1.498000      6.937000      8.210000   0.0000   1.0079
+    699    3 H           -1.435000      7.566000      9.586000   0.0000   1.0079
+    700    2 O           -1.842000      7.515000     12.363000   0.0000  15.9994
+    701    3 H           -2.792000      7.481000     12.477000   0.0000   1.0079
+    702    3 H           -1.661000      8.425000     12.128000   0.0000   1.0079
+    703    2 O           -1.103000      5.324000      7.314000   0.0000  15.9994
+    704    3 H           -1.213000      5.170000      8.252000   0.0000   1.0079
+    705    3 H           -0.342000      4.797000      7.072000   0.0000   1.0079
+    706    2 O           -2.756000      1.264000     13.772000   0.0000  15.9994
+    707    3 H           -2.119000      1.877000     14.138000   0.0000   1.0079
+    708    3 H           -2.609000      1.300000     12.827000   0.0000   1.0079
+    709    2 O           -6.748000      2.074000     16.319000   0.0000  15.9994
+    710    3 H           -6.134000      2.391000     15.657000   0.0000   1.0079
+    711    3 H           -6.203000      1.588000     16.939000   0.0000   1.0079
+    712    2 O           -6.007000      0.637000     12.646000   0.0000  15.9994
+    713    3 H           -6.881000      0.970000     12.443000   0.0000   1.0079
+    714    3 H           -6.116000      0.164000     13.471000   0.0000   1.0079
+    715    2 O           -5.100000      2.844000     14.030000   0.0000  15.9994
+    716    3 H           -5.429000      2.029000     13.650000   0.0000   1.0079
+    717    3 H           -4.152000      2.801000     13.907000   0.0000   1.0079
+    718    2 O           -3.708000      2.256000      9.630000   0.0000  15.9994
+    719    3 H           -3.267000      2.201000      8.782000   0.0000   1.0079
+    720    3 H           -3.977000      3.172000      9.701000   0.0000   1.0079
+    721    2 O           -1.844000      1.888000      7.641000   0.0000  15.9994
+    722    3 H           -1.905000      0.944000      7.494000   0.0000   1.0079
+    723    3 H           -1.065000      1.996000      8.186000   0.0000   1.0079
+    724    2 O           -5.872000      0.637000      8.335000   0.0000  15.9994
+    725    3 H           -5.269000      1.209000      8.810000   0.0000   1.0079
+    726    3 H           -6.613000      1.201000      8.113000   0.0000   1.0079
+    727    2 O           -5.623000      0.816000     18.715000   0.0000  15.9994
+    728    3 H           -5.736000      1.136000     19.610000   0.0000   1.0079
+    729    3 H           -4.806000      1.217000     18.418000   0.0000   1.0079
+    730    2 O           -4.564000     -3.755000     27.288000   0.0000  15.9994
+    731    3 H           -5.026000     -4.526000     27.616000   0.0000   1.0079
+    732    3 H           -3.752000     -3.728000     27.793000   0.0000   1.0079
+    733    2 O           -4.943000     -1.781000     29.424000   0.0000  15.9994
+    734    3 H           -4.930000     -2.185000     28.557000   0.0000   1.0079
+    735    3 H           -5.495000     -1.007000     29.321000   0.0000   1.0079
+    736    2 O           -3.648000     -5.060000     24.514000   0.0000  15.9994
+    737    3 H           -3.759000     -6.002000     24.638000   0.0000   1.0079
+    738    3 H           -3.651000     -4.698000     25.400000   0.0000   1.0079
+    739    2 O           -4.076000     -7.871000     24.373000   0.0000  15.9994
+    740    3 H           -4.695000     -8.209000     23.726000   0.0000   1.0079
+    741    3 H           -4.094000     -8.515000     25.081000   0.0000   1.0079
+    742    2 O           -5.123000     -0.706000     22.705000   0.0000  15.9994
+    743    3 H           -5.283000     -0.996000     23.603000   0.0000   1.0079
+    744    3 H           -5.289000     -1.482000     22.170000   0.0000   1.0079
+    745    2 O           -5.421000     -3.197000     21.265000   0.0000  15.9994
+    746    3 H           -6.114000     -3.199000     20.605000   0.0000   1.0079
+    747    3 H           -4.679000     -3.621000     20.834000   0.0000   1.0079
+    748    2 O           -5.856000     -1.571000     25.340000   0.0000  15.9994
+    749    3 H           -5.400000     -2.352000     25.653000   0.0000   1.0079
+    750    3 H           -5.517000     -0.860000     25.884000   0.0000   1.0079
+    751    2 O           -3.305000     -7.333000     28.847000   0.0000  15.9994
+    752    3 H           -2.585000     -6.837000     28.457000   0.0000   1.0079
+    753    3 H           -3.507000     -8.011000     28.202000   0.0000   1.0079
+    754    2 O           -1.829000     -3.402000     23.482000   0.0000  15.9994
+    755    3 H           -2.471000     -4.056000     23.757000   0.0000   1.0079
+    756    3 H           -2.216000     -2.996000     22.706000   0.0000   1.0079
+    757    2 O           -6.250000     -6.073000     27.329000   0.0000  15.9994
+    758    3 H           -5.898000     -6.670000     26.670000   0.0000   1.0079
+    759    3 H           -7.134000     -6.399000     27.500000   0.0000   1.0079
+    760    2 O           -3.439000     -4.510000     20.020000   0.0000  15.9994
+    761    3 H           -3.666000     -5.227000     20.612000   0.0000   1.0079
+    762    3 H           -3.830000     -4.759000     19.182000   0.0000   1.0079
+    763    2 O           -3.858000     -6.593000     21.681000   0.0000  15.9994
+    764    3 H           -4.146000     -6.132000     22.469000   0.0000   1.0079
+    765    3 H           -3.062000     -7.053000     21.950000   0.0000   1.0079
+    766    2 O           -2.005000     -2.429000     28.220000   0.0000  15.9994
+    767    3 H           -1.881000     -1.606000     28.693000   0.0000   1.0079
+    768    3 H           -1.139000     -2.640000     27.873000   0.0000   1.0079
+    769    2 O           -2.370000     -1.936000     21.138000   0.0000  15.9994
+    770    3 H           -2.656000     -2.349000     20.324000   0.0000   1.0079
+    771    3 H           -2.568000     -1.007000     21.018000   0.0000   1.0079
+    772    2 O           -0.701000     -4.544000     19.661000   0.0000  15.9994
+    773    3 H           -1.531000     -4.476000     20.132000   0.0000   1.0079
+    774    3 H           -0.523000     -3.654000     19.358000   0.0000   1.0079
+    775    2 O           -1.245000     -7.799000     22.164000   0.0000  15.9994
+    776    3 H           -0.483000     -7.230000     22.270000   0.0000   1.0079
+    777    3 H           -1.230000     -8.367000     22.935000   0.0000   1.0079
+    778    2 O           -0.239000     -6.944000     27.009000   0.0000  15.9994
+    779    3 H            0.132000     -7.728000     26.602000   0.0000   1.0079
+    780    3 H            0.401000     -6.255000     26.830000   0.0000   1.0079
+    781    2 O           -1.193000     -7.506000     19.322000   0.0000  15.9994
+    782    3 H           -0.918000     -6.598000     19.194000   0.0000   1.0079
+    783    3 H           -1.382000     -7.570000     20.258000   0.0000   1.0079
+    784    2 O           -3.198000     -0.809000     25.948000   0.0000  15.9994
+    785    3 H           -2.602000     -1.130000     25.272000   0.0000   1.0079
+    786    3 H           -2.940000     -1.282000     26.740000   0.0000   1.0079
+    787    2 O           -2.647000     -0.159000     29.778000   0.0000  15.9994
+    788    3 H           -3.106000      0.592000     29.404000   0.0000   1.0079
+    789    3 H           -3.276000     -0.879000     29.720000   0.0000   1.0079
+    790    2 O           -1.176000     -0.495000     24.144000   0.0000  15.9994
+    791    3 H           -1.001000     -1.182000     23.500000   0.0000   1.0079
+    792    3 H           -1.874000      0.029000     23.752000   0.0000   1.0079
+    793    2 O           -4.564000     -3.755000      8.513000   0.0000  15.9994
+    794    3 H           -5.026000     -4.526000      8.842000   0.0000   1.0079
+    795    3 H           -3.752000     -3.728000      9.019000   0.0000   1.0079
+    796    2 O           -2.479000     -3.626000     11.936000   0.0000  15.9994
+    797    3 H           -3.162000     -2.956000     11.927000   0.0000   1.0079
+    798    3 H           -1.939000     -3.428000     11.170000   0.0000   1.0079
+    799    2 O           -4.943000     -1.781000     10.650000   0.0000  15.9994
+    800    3 H           -4.930000     -2.185000      9.782000   0.0000   1.0079
+    801    3 H           -5.495000     -1.007000     10.546000   0.0000   1.0079
+    802    2 O           -5.544000     -6.878000     11.978000   0.0000  15.9994
+    803    3 H           -5.127000     -7.092000     11.144000   0.0000   1.0079
+    804    3 H           -4.820000     -6.621000     12.549000   0.0000   1.0079
+    805    2 O           -1.598000     -8.480000     12.070000   0.0000  15.9994
+    806    3 H           -2.426000     -8.410000     11.595000   0.0000   1.0079
+    807    3 H           -1.003000     -7.894000     11.602000   0.0000   1.0079
+    808    2 O           -3.944000     -1.647000     13.704000   0.0000  15.9994
+    809    3 H           -4.421000     -0.840000     13.511000   0.0000   1.0079
+    810    3 H           -4.628000     -2.299000     13.856000   0.0000   1.0079
+    811    2 O           -0.364000     -1.886000     18.773000   0.0000  15.9994
+    812    3 H            0.112000     -1.407000     19.452000   0.0000   1.0079
+    813    3 H            0.257000     -1.954000     18.047000   0.0000   1.0079
+    814    2 O           -0.961000     -4.694000     15.933000   0.0000  15.9994
+    815    3 H           -0.834000     -4.933000     15.014000   0.0000   1.0079
+    816    3 H           -0.918000     -5.526000     16.405000   0.0000   1.0079
+    817    2 O           -5.856000     -1.571000      6.565000   0.0000  15.9994
+    818    3 H           -5.400000     -2.352000      6.879000   0.0000   1.0079
+    819    3 H           -5.517000     -0.860000      7.109000   0.0000   1.0079
+    820    2 O           -3.305000     -7.333000     10.073000   0.0000  15.9994
+    821    3 H           -2.585000     -6.837000      9.682000   0.0000   1.0079
+    822    3 H           -3.507000     -8.011000      9.428000   0.0000   1.0079
+    823    2 O           -1.780000     -7.799000     15.057000   0.0000  15.9994
+    824    3 H           -2.506000     -7.206000     14.860000   0.0000   1.0079
+    825    3 H           -1.253000     -7.807000     14.258000   0.0000   1.0079
+    826    2 O           -6.250000     -6.073000      8.555000   0.0000  15.9994
+    827    3 H           -5.898000     -6.670000      7.895000   0.0000   1.0079
+    828    3 H           -7.134000     -6.399000      8.726000   0.0000   1.0079
+    829    2 O           -7.285000     -4.795000     11.522000   0.0000  15.9994
+    830    3 H           -6.643000     -5.496000     11.635000   0.0000   1.0079
+    831    3 H           -6.760000     -4.015000     11.341000   0.0000   1.0079
+    832    2 O           -5.511000     -3.996000     14.725000   0.0000  15.9994
+    833    3 H           -5.176000     -3.409000     15.403000   0.0000   1.0079
+    834    3 H           -6.431000     -4.126000     14.955000   0.0000   1.0079
+    835    2 O           -2.005000     -2.429000      9.446000   0.0000  15.9994
+    836    3 H           -1.881000     -1.606000      9.918000   0.0000   1.0079
+    837    3 H           -1.139000     -2.640000      9.098000   0.0000   1.0079
+    838    2 O           -6.691000     -5.043000     18.254000   0.0000  15.9994
+    839    3 H           -7.297000     -5.020000     17.513000   0.0000   1.0079
+    840    3 H           -6.996000     -5.775000     18.790000   0.0000   1.0079
+    841    2 O           -5.261000     -1.315000     16.865000   0.0000  15.9994
+    842    3 H           -4.309000     -1.399000     16.815000   0.0000   1.0079
+    843    3 H           -5.408000     -0.651000     17.538000   0.0000   1.0079
+    844    2 O           -3.612000     -5.526000     17.341000   0.0000  15.9994
+    845    3 H           -2.871000     -5.189000     16.838000   0.0000   1.0079
+    846    3 H           -4.375000     -5.357000     16.788000   0.0000   1.0079
+    847    2 O           -4.937000     -7.475000     15.876000   0.0000  15.9994
+    848    3 H           -4.523000     -7.320000     16.725000   0.0000   1.0079
+    849    3 H           -5.872000     -7.349000     16.039000   0.0000   1.0079
+    850    2 O           -1.941000     -2.286000     15.550000   0.0000  15.9994
+    851    3 H           -2.541000     -2.227000     14.806000   0.0000   1.0079
+    852    3 H           -1.811000     -3.225000     15.679000   0.0000   1.0079
+    853    2 O           -0.239000     -6.944000      8.234000   0.0000  15.9994
+    854    3 H            0.132000     -7.728000      7.828000   0.0000   1.0079
+    855    3 H            0.401000     -6.255000      8.056000   0.0000   1.0079
+    856    2 O           -3.256000     -5.561000     13.647000   0.0000  15.9994
+    857    3 H           -4.070000     -5.131000     13.910000   0.0000   1.0079
+    858    3 H           -2.848000     -4.949000     13.034000   0.0000   1.0079
+    859    2 O           -3.198000     -0.809000      7.174000   0.0000  15.9994
+    860    3 H           -2.602000     -1.130000      6.498000   0.0000   1.0079
+    861    3 H           -2.940000     -1.282000      7.965000   0.0000   1.0079
+    862    2 O           -0.331000     -0.802000     13.725000   0.0000  15.9994
+    863    3 H           -0.825000     -0.405000     13.008000   0.0000   1.0079
+    864    3 H           -0.939000     -1.427000     14.119000   0.0000   1.0079
+    865    2 O           -2.647000     -0.159000     11.004000   0.0000  15.9994
+    866    3 H           -3.106000      0.592000     10.630000   0.0000   1.0079
+    867    3 H           -3.276000     -0.879000     10.945000   0.0000   1.0079
+    868    2 O           -2.843000     -0.811000     18.196000   0.0000  15.9994
+    869    3 H           -2.050000     -1.306000     17.989000   0.0000   1.0079
+    870    3 H           -2.549000     -0.132000     18.804000   0.0000   1.0079
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                      1.2
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         5054
+ PW_GRID|   Bounds   1             -9       8                Points:          18
+ PW_GRID|   Bounds   2            -10       9                Points:          20
+ PW_GRID|   Bounds   3            -37      37                Points:          75
+ PW_GRID| Volume element (a.u.^3)   6.162         Volume (a.u.^3)    166367.0224
+ PW_GRID| Grid span                                                    HALFSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                             2527.0        2533        2521
+ PW_GRID|   G-Rays                                 480.5         482         479
+ PW_GRID|   Real Space Points                    13500.0       13500       13500
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1             -9       8                Points:          18
+ RS_GRID|   Bounds   2            -10       9                Points:          20
+ RS_GRID|   Bounds   3            -37      37                Points:          75
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.00000000       0.00000000       0.00000000
+ MM_DIPOLE| Moment [Debye]          0.00000000       0.00000000       0.00000000
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.067101869459269
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x                   y                   z                   |f|
+ FORCES|      1  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      2  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      3  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      4  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      5  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      6  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      7  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      8  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|      9  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     10  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     11  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     12  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     13 -8.871383427073E-12  4.910997047018E-10  1.159671386820E-09   1.259402773862E-09
+ FORCES|     14  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     15  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     16  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     17  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     18  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     19 -1.798304747276E-10  1.497637030418E-10  1.056041772265E-09   1.081661865445E-09
+ FORCES|     20  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     21  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     22  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     23  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     24  1.779695032382E-10  2.887723825459E-10  2.228160165662E-09   2.253832371062E-09
+ FORCES|     25 -7.084967715142E-12 -1.295217699129E-10  9.261502902375E-10   9.351900586276E-10
+ FORCES|     26 -3.938780741922E-10 -1.654539632220E-10  1.183084790781E-09   1.257857135549E-09
+ FORCES|     27  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     28  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     29  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     30  3.750487669425E-10 -1.651252582787E-10  1.180734373714E-09   1.249824623607E-09
+ FORCES|     31 -1.920435941875E-10 -4.753691595024E-10  1.127762454418E-09   1.238832003731E-09
+ FORCES|     32  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     33  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     34  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     35  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     36  1.758275094634E-10 -4.781458540929E-10  1.134349865157E-09   1.243498446904E-09
+ FORCES|     37  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     38  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     39  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     40  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     41  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     42  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     43  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     44  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     45  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     46  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     47 -5.319941042620E-11 -3.822093564601E-11  1.228622306323E-09   1.230367338963E-09
+ FORCES|     48  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|     49  4.599385191210E-11 -1.250016810489E-09  4.991897717564E-09   5.146231658558E-09
+ FORCES|     50 -4.424838490447E-10 -5.839113438199E-10  4.643796593868E-09   4.701232946720E-09
+ FORCES|     51  1.955855817845E-09  3.644536636670E-10  6.355095285154E-09   6.659236783336E-09
+ FORCES|     52  4.630300171834E-10  4.815604384318E-10  7.130151679298E-09   7.161379770859E-09
+ FORCES|     53 -1.490269841360E-09  2.303392632927E-10  6.451331856429E-09   6.625227777070E-09
+ FORCES|     54 -9.561003940416E-11 -1.776014412374E-09  5.900342670775E-09   6.162581610427E-09
+ FORCES|     55  4.994710455966E-10  2.912364621152E-10  4.171606033728E-09   4.211482743986E-09
+ FORCES|     56 -5.029215318553E-10  1.541163195598E-09  5.845613191827E-09   6.066243289807E-09
+ FORCES|     57  1.157260399000E-09  9.944719893841E-10  7.207282089706E-09   7.367030696920E-09
+ FORCES|     58 -3.886872999751E-10  2.171119371480E-10  6.370075124511E-09   6.385614496846E-09
+ FORCES|     59 -4.166140126439E-10 -1.029489768582E-09  4.966226835446E-09   5.088892354948E-09
+ FORCES|     60 -1.068874241179E-09 -1.373708604396E-10  7.081508162328E-09   7.163038513778E-09
+ FORCES|     61  3.694862417173E-09 -6.276351081891E-09 -1.222946586566E-08   1.423391817261E-08
+ FORCES|     62  4.794731509428E-10  2.638887774794E-10  2.389829962632E-09   2.451697175356E-09
+ FORCES|     63  2.455324516674E-11 -9.084305733061E-10  3.873206127081E-09   3.978388451525E-09
+ FORCES|     64 -3.947053770662E-10  1.287591208067E-10  1.235962532533E-09   1.303830751172E-09
+ FORCES|     65 -2.258034332847E-09 -1.367177382580E-10  3.138241912002E-09   3.868587996481E-09
+ FORCES|     66 -2.088196904202E-09 -7.130636187650E-09 -1.534425937515E-08   1.704854347219E-08
+ FORCES|     67  2.896786664996E-09 -2.447542709611E-09 -5.869041669377E-08   5.881281195442E-08
+ FORCES|     68  8.374321211765E-09  4.099952454647E-10 -1.419844814499E-08   1.648918680788E-08
+ FORCES|     69 -8.891066909959E-10  5.030077032080E-10 -2.044886434775E-10   1.041797995185E-09
+ FORCES|     70  3.216425181233E-10 -2.264019759821E-10 -6.404156410325E-09   6.416224052517E-09
+ FORCES|     71  2.699538760665E-10 -6.359662999220E-10  3.027554356487E-09   3.105384615683E-09
+ FORCES|     72 -8.914870302056E-09 -5.615969797922E-10 -2.075732519819E-08   2.259771787269E-08
+ FORCES|     73  6.275328619959E-09  8.836644943650E-09 -1.464903600617E-08   1.822252175355E-08
+ FORCES|     74  1.190249177042E-09  9.472121767767E-10  7.585864453517E-09   7.736875565654E-09
+ FORCES|     75 -6.168377390715E-10  1.509918963227E-09  4.234624103266E-10   1.685130405878E-09
+ FORCES|     76  7.883542937729E-10 -1.080341313086E-10  2.357067844449E-09   2.487758567340E-09
+ FORCES|     77 -1.778886191221E-09  1.837065244818E-09  6.006888808097E-09   6.528549452051E-09
+ FORCES|     78 -3.393272148021E-09  9.762368771708E-09 -2.306622905964E-08   2.527585929176E-08
+ FORCES|     79  4.909443440319E-10  1.088304701851E-09 -1.333575569569E-09   1.789932197810E-09
+ FORCES|     80 -8.860610736355E-11 -2.296292186609E-09  7.406728736823E-09   7.755026720097E-09
+ FORCES|     81 -6.402818915090E-10 -1.917591339359E-09  8.843821740487E-09   9.071951301837E-09
+ FORCES|     82 -9.018712165472E-10 -3.672676486122E-10  5.486787484407E-09   5.572530315395E-09
+ FORCES|     83  9.791007817388E-10 -1.372991621234E-09  6.637696965803E-09   6.848559362567E-09
+ FORCES|     84 -1.696600350584E-12 -1.161791273763E-10  4.212166587132E-09   4.213768838681E-09
+ FORCES|     85  1.198832551508E-10 -1.226973978889E-09  1.916992908199E-09   2.279188221675E-09
+ FORCES|     86 -4.121694959338E-10  7.420372789428E-10  1.077206915359E-08   1.080546051154E-08
+ FORCES|     87  8.363152192608E-10  1.285035118238E-11  7.198063957542E-09   7.246496602798E-09
+ FORCES|     88 -1.179392436746E-09 -5.528585443141E-10  1.807693660827E-09   2.228087848643E-09
+ FORCES|     89  9.404100867658E-10 -1.998131019494E-09 -1.573131830949E-09   2.711391240655E-09
+ FORCES|     90 -1.463917010447E-10 -4.799856086969E-10  7.250577918185E-10   8.817740731999E-10
+ FORCES|     91 -1.228818573046E-09 -5.686509945600E-10  4.244880893377E-09   4.455600165862E-09
+ FORCES|     92 -3.006657140031E-10 -3.440971340094E-10  4.525683857632E-09   4.548693998110E-09
+ FORCES|     93 -8.771164810869E-10 -9.499873478929E-10  8.282188158072E-09   8.382508572513E-09
+ FORCES|     94 -3.157696672511E-10 -1.528537810558E-10  9.037386610452E-10   9.694422770886E-10
+ FORCES|     95 -1.094712684335E-09  1.265127355958E-09 -5.869997444769E-09   6.103754016147E-09
+ FORCES|     96  1.971597255944E-09  4.162028849714E-10  1.068599945374E-09   2.280860895443E-09
+ FORCES|     97 -6.779197658817E-09  2.238636952177E-08 -7.243068347473E-08   7.611380275534E-08
+ FORCES|     98  1.404912696486E-08  1.197131935963E-08 -5.870126231165E-08   6.153477596178E-08
+ FORCES|     99 -2.504539597805E-08  6.439638641229E-09 -5.564610526615E-08   6.136146866575E-08
+ FORCES|    100 -3.054382262091E-08 -1.674392769441E-08 -2.549574727620E-07   2.573258578770E-07
+ FORCES|    101  2.652354527550E-08  1.354605679116E-08 -1.988491594935E-07   2.010671090453E-07
+ FORCES|    102  1.683230593795E-08  3.071188664952E-08 -9.127396933741E-08   9.776238531955E-08
+ FORCES|    103  9.328521459126E-09 -9.176129003128E-08 -1.452019939301E-07   1.720196927741E-07
+ FORCES|    104  1.174552146592E-08 -4.991639628929E-08 -9.426755810770E-08   1.073125174647E-07
+ FORCES|    105 -9.081609906367E-08 -2.982402452101E-08 -2.835491902777E-07   2.992276384208E-07
+ FORCES|    106  9.628985401807E-08 -1.097166341471E-08 -9.590276679076E-07   9.639119156838E-07
+ FORCES|    107  3.099555026330E-08 -4.863024847971E-09 -9.819297820336E-08   1.030836268049E-07
+ FORCES|    108 -2.254450942809E-08 -8.595861698306E-08 -9.723812043380E-08   1.317284737803E-07
+ FORCES|    109  4.064916713636E-07 -7.302291329497E-06 -1.481486650188E-05   1.652177241122E-05
+ FORCES|    110  7.603960541862E-07 -6.536930069262E-07 -1.930081033719E-06   2.175024023602E-06
+ FORCES|    111  2.609507132574E-08 -3.379544277277E-07 -1.220367576889E-06   1.266566686239E-06
+ FORCES|    112  6.533813141600E-08 -4.111734214071E-07 -1.348491346422E-06   1.411297830107E-06
+ FORCES|    113  4.558466710182E-08 -3.763072735705E-09 -1.772409962122E-07   1.830477897422E-07
+ FORCES|    114 -1.144191413796E-06 -9.694840228912E-07 -2.095580114388E-06   2.576922443122E-06
+ FORCES|    115  9.703063378848E-06  2.640432511295E-06 -2.699196883333E-05   2.880430010051E-05
+ FORCES|    116 -2.882579339601E-08  2.236889097158E-07 -1.527192306412E-06   1.543756456005E-06
+ FORCES|    117 -3.686975525930E-07  2.682058961867E-07 -3.140209844254E-06   3.173135697380E-06
+ FORCES|    118  5.555044927394E-07  1.247829713616E-07 -1.702599559752E-06   1.795271927108E-06
+ FORCES|    119 -4.123959005023E-07  5.068920771398E-08 -5.963087538295E-07   7.267901378139E-07
+ FORCES|    120 -9.999428729332E-06  3.292448737978E-06 -3.401678319897E-05   3.560857105825E-05
+ FORCES|    121  1.633725732923E-07  2.713829667577E-06 -4.524597643198E-06   5.278593173863E-06
+ FORCES|    122  2.198117969997E-07  2.301982565888E-07 -7.269605274110E-07   7.935868395144E-07
+ FORCES|    123  6.887863842913E-09  2.944458456294E-08 -4.707074910360E-07   4.716778226139E-07
+ FORCES|    124  1.431430291159E-08  1.197811741617E-07 -8.658639981565E-07   8.742270255803E-07
+ FORCES|    125  3.215823839344E-08 -4.281792468476E-10 -1.713966247407E-07   1.743878969612E-07
+ FORCES|    126 -4.294146408369E-07  3.095688549414E-07 -9.632480342262E-07   1.099125372810E-06
+ FORCES|    127  2.887046377046E-07 -3.530084897716E-07 -1.645189729807E-06   1.707224240909E-06
+ FORCES|    128  1.606261502904E-08  5.205251201129E-08 -3.501230640580E-07   3.543354788807E-07
+ FORCES|    129 -3.443855011238E-08  3.152905404297E-08 -4.525980819249E-07   4.550001304888E-07
+ FORCES|    130  2.785582658567E-08  1.500995313835E-08 -3.829897897998E-07   3.842947109431E-07
+ FORCES|    131 -2.958651529528E-09 -2.141472415740E-07 -5.180991449768E-07   5.606197630466E-07
+ FORCES|    132 -2.269073474740E-07 -4.165776235079E-08 -1.392448368013E-06   1.411430044701E-06
+ FORCES|    133 -2.046070032915E-07  4.429534156421E-07 -2.539865150439E-06   2.586307548734E-06
+ FORCES|    134  2.493347796802E-07  9.381899005205E-08 -6.294203600374E-07   6.834762796777E-07
+ FORCES|    135 -1.262837572031E-08  1.259121981363E-08 -1.325199610898E-07   1.337144523863E-07
+ FORCES|    136 -4.176181955994E-08 -2.259106402208E-08 -2.749570981342E-07   2.790265427535E-07
+ FORCES|    137 -6.885710756964E-07 -3.718794732921E-07 -3.592611908050E-06   3.676858005255E-06
+ FORCES|    138  6.011715822319E-07 -1.731241942943E-07 -2.032532990915E-06   2.126633399788E-06
+ FORCES|    139  3.640776330930E-08  6.414643234544E-08 -3.201241673852E-07   3.285114496572E-07
+ FORCES|    140  1.693871227693E-08  1.504083224443E-08 -8.939864366366E-08   9.222398872912E-08
+ FORCES|    141 -7.711396428821E-08  1.308004509725E-08 -3.339062199136E-07   3.429446234671E-07
+ FORCES|    142 -1.029105759124E-07  1.229723088472E-07 -6.983813463066E-07   7.165537525175E-07
+ FORCES|    143  1.425644090786E-07  6.544438488452E-07 -1.803188956097E-06   1.923567460064E-06
+ FORCES|    144  1.893846489525E-08  6.815422252318E-08 -2.528725137906E-07   2.625798387750E-07
+ FORCES|    145 -2.065919060959E-05  3.772756668391E-05 -1.201690386270E-04   1.276352979746E-04
+ FORCES|    146  1.442337925201E-05  1.121756426306E-05 -4.235227840880E-05   4.612573146802E-05
+ FORCES|    147 -1.229720763898E-05  5.447812227238E-06 -2.225737713415E-05   2.600559191157E-05
+ FORCES|    148 -8.924875240742E-06  7.377677506755E-05 -2.683720759166E-04   2.784712499868E-04
+ FORCES|    149 -3.730873501174E-06  7.846951384555E-05 -1.280592555484E-04   1.502350057471E-04
+ FORCES|    150  2.338591422007E-05  4.277666211833E-05 -9.269466192736E-05   1.047332046474E-04
+ FORCES|    151 -1.997868884626E-06  1.523091559796E-06 -2.760040912399E-05   2.771450652260E-05
+ FORCES|    152  1.983454193768E-06 -1.565964898298E-07 -5.578317199926E-06   5.922519377967E-06
+ FORCES|    153 -2.572476534056E-05 -9.048460018487E-06 -5.471510382080E-05   6.113412113259E-05
+ FORCES|    154  2.626457703410E-05 -9.309949584417E-05 -2.260458096428E-04   2.458740575789E-04
+ FORCES|    155  7.437488839545E-06  5.799820724331E-08 -3.748106113898E-05   3.821190322575E-05
+ FORCES|    156  7.492672799700E-07  1.679525477685E-06 -6.306794582322E-06   6.569464604565E-06
+ FORCES|    157 -5.375635143300E-06 -6.972240486797E-05 -4.737422639771E-05   8.446554635204E-05
+ FORCES|    158  1.226088871960E-05 -5.916515376691E-05 -1.050884034165E-04   1.212205318628E-04
+ FORCES|    159  1.212916308593E-07 -2.381305918720E-05 -3.076103116333E-05   3.890138220866E-05
+ FORCES|    160 -9.755740286455E-05  7.783320600802E-05 -4.061772568428E-04   4.249181318649E-04
+ FORCES|    161  6.363035376609E-05  3.424842368814E-05 -1.369662048219E-04   1.548596710213E-04
+ FORCES|    162 -4.592864281672E-06 -9.835427058313E-06 -9.401667128455E-06   1.436040990096E-05
+ FORCES|    163  2.262773998927E-03 -1.939952899125E-03 -3.190505307065E-03   4.366106679349E-03
+ FORCES|    164 -1.483919684772E-04 -1.463437058066E-04 -8.186377105626E-04   8.447510625580E-04
+ FORCES|    165 -1.313005540379E-04 -3.213603857925E-04 -8.554745914874E-04   9.232275503514E-04
+ FORCES|    166  1.996169699075E-04 -1.273391233635E-04 -3.826603685366E-04   4.499901606287E-04
+ FORCES|    167 -4.120813044706E-05 -1.605071038139E-05 -3.819237273919E-05   5.843280460613E-05
+ FORCES|    168 -2.751721528674E-03 -3.103541840794E-03 -5.056458157105E-03   6.540008595062E-03
+ FORCES|    169  7.441420616194E-04  9.108480418499E-03 -1.350104647925E-02   1.630326405898E-02
+ FORCES|    170  1.809058444304E-04  1.304613684541E-04 -2.681945531609E-04   3.488200274543E-04
+ FORCES|    171 -1.889619374618E-05  1.666497549820E-04 -4.261069348219E-04   4.579261150852E-04
+ FORCES|    172  1.231005801857E-04  5.082855379697E-04 -1.247245884314E-03   1.352453413945E-03
+ FORCES|    173  2.581475492233E-05  6.866479173315E-06 -3.163003035534E-05   4.140059091628E-05
+ FORCES|    174 -4.858000543867E-04  2.858969942494E-04 -5.690059542558E-04   8.009410466080E-04
+ FORCES|    175  4.259787884624E-05 -1.320309126494E-05 -1.475058604275E-04   1.541002263515E-04
+ FORCES|    176 -6.524539571224E-06 -4.236784281029E-06 -4.157093452260E-04   4.157821300464E-04
+ FORCES|    177 -4.223737400159E-05 -2.355852764354E-05 -2.023820229534E-04   2.080804728993E-04
+ FORCES|    178  8.987317949953E-05 -1.302622211083E-05 -3.405436387039E-04   3.524440958755E-04
+ FORCES|    179 -1.954699366715E-05 -5.516063820473E-06 -3.973703926162E-05   4.462672081583E-05
+ FORCES|    180 -2.546770395400E-05 -6.201170532832E-05 -6.738026158962E-04   6.771292496495E-04
+ FORCES|    181 -2.707051825535E-04 -3.331498731258E-04 -1.820851818304E-03   1.870767617328E-03
+ FORCES|    182  1.117363647283E-04 -1.253670596547E-05 -1.901761351830E-04   2.209279217127E-04
+ FORCES|    183 -2.038108892140E-05  2.437180446876E-05 -8.895105263203E-05   9.445455734389E-05
+ FORCES|    184  2.961674437544E-05  5.299713218826E-05 -1.900876496862E-04   1.995473931947E-04
+ FORCES|    185 -7.915086756955E-05 -1.694841704589E-04 -2.440576399190E-04   3.074961389611E-04
+ FORCES|    186  1.405620967890E-05 -3.974076539800E-05 -1.852837861447E-04   1.900183856185E-04
+ FORCES|    187  1.206408565368E-04  1.658159581651E-04 -4.469488860879E-04   4.917442984147E-04
+ FORCES|    188  6.190983412756E-06 -5.855181521507E-07 -2.520819467706E-05   2.596390159433E-05
+ FORCES|    189 -3.643925202083E-05 -3.182459638297E-05 -1.181030956073E-04   1.276282304774E-04
+ FORCES|    190 -1.394187030789E-04 -2.922280515698E-05 -3.244558742836E-04   3.543489261542E-04
+ FORCES|    191  4.941351697531E-04  3.660906604003E-04 -3.336466389977E-03   3.392668552787E-03
+ FORCES|    192 -3.288253026423E-05  5.373698348184E-05 -1.759987853851E-04   1.869344715331E-04
+ FORCES|    193  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    194  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    195  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    196  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    197  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    198  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    199  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    200  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    201  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    202  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    203  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    204  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    205  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    206  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    207  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    208  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    209  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    210  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    211  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    212  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    213  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    214  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    215  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    216  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    217  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    218  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    219  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    220  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    221  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    222  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    223  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    224  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    225  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    226  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    227  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    228  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    229  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    230  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    231  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    232  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    233  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    234  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    235  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    236  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    237  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    238  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    239  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    240  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    241  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    242  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    243  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    244  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    245  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    246  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    247  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    248  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    249  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    250  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    251  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    252  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    253  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    254  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    255  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    256  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    257  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    258  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    259  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    260  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    261  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    262  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    263  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    264  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    265  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    266  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    267  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    268  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    269  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    270  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    271  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    272  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    273  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    274  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    275  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    276  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    277  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    278  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    279  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    280  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    281  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    282  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    283  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    284  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    285  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    286  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    287  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    288  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    289  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    290  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    291  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    292  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    293  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    294  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    295 -2.273374333775E-04  1.630196720590E-04 -4.032821610870E-04   4.908097630895E-04
+ FORCES|    296  1.090845658382E-04 -8.959324430568E-05  1.149449927967E-04   1.820404990610E-04
+ FORCES|    297  1.090857101740E-04 -8.959359342793E-05  1.153669299840E-04   1.823080708071E-04
+ FORCES|    298  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    299  3.716109585662E-10  8.182833507339E-11 -8.259885572918E-09   8.268645612108E-09
+ FORCES|    300 -3.169108795843E-11 -6.814272645365E-11 -4.870254465061E-09   4.870834252022E-09
+ FORCES|    301 -1.559486297417E-04  2.611568862152E-04  2.778387327319E-04   4.119675420976E-04
+ FORCES|    302  8.278595772004E-05 -1.308754566952E-04 -1.109497164003E-04   1.905039094877E-04
+ FORCES|    303  8.278715572919E-05 -1.308754247082E-04 -1.109386731828E-04   1.904979767710E-04
+ FORCES|    304 -3.566224065376E-04  1.255991776521E-04  8.878472637205E-04   9.650012735575E-04
+ FORCES|    305  1.970204848711E-04 -5.271856142905E-05 -4.737220376465E-04   5.157604939601E-04
+ FORCES|    306  1.970201478513E-04 -5.271985104529E-05 -4.735014396901E-04   5.155578868974E-04
+ FORCES|    307  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    308  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    309  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    310  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    311 -1.155513717994E-10  1.201523743069E-10 -1.022964871835E-08   1.023100687193E-08
+ FORCES|    312  8.303080224430E-10 -4.607650777576E-11 -9.790625700962E-09   9.825878386844E-09
+ FORCES|    313  1.015557912959E-03  2.183144244097E-04 -1.701573323371E-03   1.993582412966E-03
+ FORCES|    314 -3.444037440570E-04 -2.309155880204E-04  4.141661931413E-04   5.860627809820E-04
+ FORCES|    315 -3.422644732846E-04 -2.311522816725E-04  3.607030872571E-04   5.483457523789E-04
+ FORCES|    316  2.797214033581E-04  1.815618663117E-03  1.298261262282E-03   2.249488274807E-03
+ FORCES|    317 -1.428692123213E-04 -4.772513929337E-04 -1.265695776052E-03   1.360208183111E-03
+ FORCES|    318 -1.428949646454E-04 -4.754968725111E-04 -1.388916936617E-03   1.474993729990E-03
+ FORCES|    319  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    320  6.047689329072E-11 -2.017722624864E-11  1.289814778094E-08   1.289830534427E-08
+ FORCES|    321 -3.043847919895E-10  4.061029409796E-10 -7.022367912695E-09   7.040683262405E-09
+ FORCES|    322 -1.461943204061E-04 -4.708254852399E-04  1.465393038960E-03   1.546100312239E-03
+ FORCES|    323  3.151117591023E-05  3.050059379843E-04 -8.944342059080E-04   9.455337778795E-04
+ FORCES|    324  3.150672783872E-05  3.050155184962E-04 -9.023656235121E-04   9.530429470486E-04
+ FORCES|    325  4.647466033640E-05  3.864722680650E-05 -1.020069708379E-04   1.185703347923E-04
+ FORCES|    326 -1.788377410224E-05 -8.855861476792E-06 -2.710772240447E-05   3.366131715477E-05
+ FORCES|    327 -1.788236515976E-05 -8.854630515270E-06 -2.702205470194E-05   3.359129210947E-05
+ FORCES|    328  7.661664259726E-04  2.399295118062E-03  3.611361335108E-04   2.544414935259E-03
+ FORCES|    329 -1.100762083676E-03  2.326879546161E-04 -1.953092307853E-03   2.253972140927E-03
+ FORCES|    330 -1.439235870748E-03 -4.968644874867E-06  1.733108889139E-03   2.252796262580E-03
+ FORCES|    331  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    332  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    333  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    334  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    335  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    336  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    337 -8.380266495921E-04 -8.836034211427E-05  3.876765562013E-04   9.275717372329E-04
+ FORCES|    338  3.765314995998E-04  7.453509050713E-05 -1.654952632461E-04   4.179953732575E-04
+ FORCES|    339  3.765303483315E-04  7.453521821401E-05 -1.653894951171E-04   4.179524937884E-04
+ FORCES|    340  3.044711538815E-05  1.768984464485E-05 -3.587675879013E-04   3.604915249594E-04
+ FORCES|    341  7.556420083586E-06 -1.012125424186E-06  1.252106311301E-05   1.465949875794E-05
+ FORCES|    342  7.561299104274E-06 -1.012144120741E-06  9.533389485551E-06   1.220996293805E-05
+ FORCES|    343  4.373973981316E-04  2.632633540028E-04  1.370894442506E-03   1.462865561132E-03
+ FORCES|    344 -3.543509379555E-04  8.046828483102E-06 -9.860115637436E-04   1.047782488170E-03
+ FORCES|    345 -3.543950314420E-04  7.904200575811E-06 -9.724328729430E-04   1.035028505442E-03
+ FORCES|    346 -3.380956803739E-05 -7.614560213730E-05  6.025420708284E-05   1.028193030851E-04
+ FORCES|    347  1.698620236895E-05  3.817528270418E-05 -1.683928237174E-05   4.504935861095E-05
+ FORCES|    348  1.698611017887E-05  3.817450335905E-05 -1.683924738710E-05   4.504865034918E-05
+ FORCES|    349  7.735165957941E-04  2.164458104064E-04  2.264568710920E-03   2.402800066441E-03
+ FORCES|    350 -1.099602176731E-04 -3.471857833050E-04 -1.858722013445E-03   1.894063552488E-03
+ FORCES|    351 -1.399733180942E-04 -3.423272562179E-04 -1.378235093632E-03   1.426994202317E-03
+ FORCES|    352  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    353  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    354  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    355  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    356  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    357  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    358  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    359  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    360  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    361  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    362  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    363  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    364  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    365  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    366  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    367  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    368  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    369  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    370  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    371  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    372  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    373  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    374 -6.100478325133E-11  6.266881927802E-10 -8.236858683009E-09   8.260889821224E-09
+ FORCES|    375  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    376  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    377  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    378  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    379 -1.310165685982E-03  2.851297453138E-03 -2.628406846354E-03   4.093281549192E-03
+ FORCES|    380  4.701054625342E-04 -9.878693000250E-04  7.769483728055E-04   1.341839660258E-03
+ FORCES|    381  4.721612875310E-04 -9.727988660547E-04  6.314213427697E-04   1.252184821560E-03
+ FORCES|    382  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    383  1.287071254348E-10  7.509111436953E-11 -1.199545371591E-09   1.208765195603E-09
+ FORCES|    384 -1.832044263476E-10  4.959480748378E-11 -1.061438259744E-08   1.061607938138E-08
+ FORCES|    385  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    386  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    387  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    388 -1.839989706811E-04  4.809913206102E-05  5.418087873409E-04   5.742176501611E-04
+ FORCES|    389  9.339773040127E-05 -2.594940783459E-05 -2.811693025030E-04   2.974099602923E-04
+ FORCES|    390  9.339945212644E-05 -2.594911588764E-05 -2.813032999334E-04   2.975371587320E-04
+ FORCES|    391  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    392  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    393  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    394  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    395  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    396  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    397 -8.162698974288E-04 -9.593914792278E-04  2.257807093515E-03   2.585424805983E-03
+ FORCES|    398  1.244823379237E-05  1.207604733760E-04 -1.578427911989E-03   1.583089613320E-03
+ FORCES|    399  2.233821025747E-05  7.495612474403E-05 -2.195799939961E-03   2.197192479644E-03
+ FORCES|    400  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    401  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    402  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    403  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    404  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    405  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    406  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    407  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    408  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    409  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    410  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    411  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    412  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    413  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    414  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    415  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    416  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    417  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    418  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    419  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    420  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    421  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    422  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    423  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    424  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    425  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    426  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    427  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    428  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    429  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    430  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    431  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    432  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    433  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    434  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    435  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    436  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    437  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    438  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    439  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    440  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    441  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    442  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    443  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    444  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    445  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    446  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    447  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    448  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    449  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    450  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    451  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    452  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    453  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    454  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    455  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    456  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    457  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    458  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    459  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    460  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    461  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    462  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    463  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    464  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    465  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    466  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    467  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    468  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    469  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    470  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    471  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    472  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    473  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    474  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    475  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    476  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    477  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    478  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    479  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    480  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    481  1.320371277317E-04  1.143522450672E-04  1.209020151065E-04   2.124324276290E-04
+ FORCES|    482 -7.050677119958E-05 -5.814305993632E-05 -2.325206856105E-05   9.429994112467E-05
+ FORCES|    483 -7.050685219550E-05 -5.814216877507E-05 -2.326252546831E-05   9.430203119526E-05
+ FORCES|    484  9.922488556595E-05 -3.765148648198E-05  2.091392604946E-04   2.345259956382E-04
+ FORCES|    485 -5.298949744087E-05  1.682737038211E-05 -1.501817683095E-04   1.601424702119E-04
+ FORCES|    486 -5.298916799920E-05  1.682775782022E-05 -1.501799603138E-04   1.601407063752E-04
+ FORCES|    487  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    488  1.636340486237E-10  2.196567630688E-10 -3.637984181074E-09   3.648280978375E-09
+ FORCES|    489 -1.435345359324E-10 -1.953993478218E-10 -6.578132087847E-09   6.582598638326E-09
+ FORCES|    490  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    491  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    492  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    493 -7.854045312728E-05  8.407833814915E-05 -3.396335318420E-04   3.585926737607E-04
+ FORCES|    494  3.603816879495E-05 -3.129545502265E-05  5.275881615368E-05   7.114525843024E-05
+ FORCES|    495  3.604270778907E-05 -3.129566926082E-05  5.239640262258E-05   7.087932496178E-05
+ FORCES|    496  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    497  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    498  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    499  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    500  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    501  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    502  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    503  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    504  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    505 -4.829471091235E-06 -2.555005469768E-07 -6.452836801356E-05   6.470934515233E-05
+ FORCES|    506  2.796498517295E-06 -2.316262979123E-06  4.415822167273E-06   5.717076487040E-06
+ FORCES|    507  2.796808485473E-06 -2.317158556792E-06  4.333323188922E-06   5.654118086968E-06
+ FORCES|    508 -2.240852039129E-03  5.243806454129E-04 -2.563713585467E-03   3.445144448476E-03
+ FORCES|    509  1.069957891902E-03 -3.283871739426E-04  1.180532958077E-03   1.626747088996E-03
+ FORCES|    510  1.042487356082E-03 -3.064950756246E-04  6.400895051071E-04   1.261123980234E-03
+ FORCES|    511  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    512 -6.891304484197E-11  1.566109288519E-10 -3.618918943637E-09   3.622961538769E-09
+ FORCES|    513  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    514  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    515  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    516  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    517  8.684699542288E-05  1.693003438965E-03  4.044348505254E-04   1.742805380208E-03
+ FORCES|    518  6.552662796191E-05 -8.431674173957E-04 -8.978028460727E-04   1.233399766153E-03
+ FORCES|    519  6.510467913161E-05 -8.423093277511E-04 -9.313936154993E-04   1.257464786725E-03
+ FORCES|    520  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    521  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    522  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    523  2.684292209780E-03  2.436799046323E-03 -6.461942726530E-03   7.409461388023E-03
+ FORCES|    524 -1.298207236039E-03 -4.962023806916E-03  2.051765835640E-02   2.114902661396E-02
+ FORCES|    525 -1.223790051874E-03 -4.541336668112E-05  3.573355442358E-03   3.777379194941E-03
+ FORCES|    526 -2.256872352199E-04 -1.244607801092E-05  1.386224289218E-03   1.404531029567E-03
+ FORCES|    527  8.936143340739E-05  2.540001430140E-05 -8.314910365184E-04   8.366647896963E-04
+ FORCES|    528  8.937181158167E-05  2.538533250104E-05 -8.302523334785E-04   8.354344217580E-04
+ FORCES|    529  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    530  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    531  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    532  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    533  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    534  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    535  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    536  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    537  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    538  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    539  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    540  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    541 -7.535250971120E-04  6.520909609457E-04  1.471176032263E-03   1.776902251456E-03
+ FORCES|    542  3.892327721375E-04 -3.389338976575E-04 -8.580983183435E-04   1.001354613427E-03
+ FORCES|    543  3.891764610471E-04 -3.390211077914E-04 -8.693903842709E-04   1.011055522523E-03
+ FORCES|    544 -5.203174637113E-06 -7.841707655689E-05  1.143334518272E-04   1.387387801905E-04
+ FORCES|    545  5.461128293111E-06  3.909937282535E-05 -5.420037619190E-05   6.705419939805E-05
+ FORCES|    546  5.461079741941E-06  3.909938622678E-05 -5.418794362959E-05   6.704415433177E-05
+ FORCES|    547  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    548  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    549  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    550  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    551  3.293632423013E-10 -2.104537628050E-11 -9.413995363617E-09   9.419778753211E-09
+ FORCES|    552  6.054707651194E-11 -8.146442492588E-11 -2.400151948610E-09   2.402297187573E-09
+ FORCES|    553  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    554  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    555  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    556  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    557  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    558  1.413122034944E-10 -8.901308175633E-11 -7.162215826385E-09   7.164162757175E-09
+ FORCES|    559  4.638317602466E-05  7.301549074157E-07  7.574340840653E-04   7.588532953399E-04
+ FORCES|    560 -1.262646895312E-05  1.145706086181E-06 -4.367376687081E-04   4.369216538800E-04
+ FORCES|    561 -1.262409631578E-05  1.146009360138E-06 -4.369591732799E-04   4.371429974947E-04
+ FORCES|    562  2.000763929843E-03  1.914086963710E-04  1.823530941006E-03   2.713845737107E-03
+ FORCES|    563 -6.974824656869E-04 -2.832693770640E-04 -2.244477683198E-03   2.367362118540E-03
+ FORCES|    564 -6.995988876597E-04 -4.345602662232E-04 -2.299853227469E-04   8.550874091423E-04
+ FORCES|    565  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    566  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    567  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    568  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    569  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    570  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    571  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    572  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    573  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    574  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    575  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    576  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    577  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    578  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    579  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    580  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    581  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    582  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    583  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    584  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    585  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    586  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    587  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    588  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    589  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    590  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    591  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    592  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    593  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    594  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    595  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    596  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    597  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    598  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    599  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    600  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    601  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    602  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    603  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    604  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    605  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    606  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    607  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    608  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    609  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    610  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    611  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    612  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    613  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    614  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    615  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    616  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    617  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    618  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    619  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    620  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    621  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    622  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    623  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    624  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    625  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    626  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    627  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    628  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    629  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    630  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    631  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    632  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    633  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    634  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    635  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    636  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    637  1.519343846108E-03  2.998870899455E-04 -2.683042714187E-03   3.097911586145E-03
+ FORCES|    638 -6.252037032157E-04 -5.271142127796E-04  6.215864428289E-04   1.027180008439E-03
+ FORCES|    639 -6.204563080622E-04 -5.303959524872E-04  7.737459331768E-04   1.124708258055E-03
+ FORCES|    640 -7.070832934387E-04 -1.504616872774E-03  3.314122717869E-04   1.695191084093E-03
+ FORCES|    641  1.277996954632E-03  1.501409188219E-04 -9.122975634463E-04   1.577372928582E-03
+ FORCES|    642  1.274010938385E-03  1.496263285194E-04 -1.323384856126E-03   1.843051650588E-03
+ FORCES|    643  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    644 -5.439288903456E-12  1.223652533417E-10 -3.592697737557E-09   3.594785094347E-09
+ FORCES|    645  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    646 -3.640842219321E-06 -2.132093868449E-04  1.007971186288E-03   1.030280258356E-03
+ FORCES|    647 -3.317279181920E-05  1.062690391786E-04 -5.825062708714E-04   5.930489848314E-04
+ FORCES|    648 -3.316807558040E-05  1.062699316223E-04 -5.819909293077E-04   5.925427085040E-04
+ FORCES|    649  2.046928559407E-04 -2.927410718289E-04  7.443374220435E-04   8.256117115588E-04
+ FORCES|    650 -1.109066443083E-04  1.506086143518E-04 -3.807440513596E-04   4.242042799341E-04
+ FORCES|    651 -1.109066489604E-04  1.506074269894E-04 -3.807843802138E-04   4.242400571172E-04
+ FORCES|    652  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    653  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    654  1.449042812088E-10  2.454490214777E-10 -3.651249661544E-09   3.662358060565E-09
+ FORCES|    655  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    656  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    657  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    658  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    659  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    660  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    661  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    662  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    663  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    664 -1.653821946653E-04 -1.617393448943E-03 -3.658002575711E-03   4.003035808346E-03
+ FORCES|    665  4.189310944010E-05  2.741159862693E-04  2.024915781275E-03   2.043814699968E-03
+ FORCES|    666 -9.666556295058E-05  6.937903712466E-05  2.908363672287E-05   1.224889373696E-04
+ FORCES|    667  1.407407198464E-04  2.605890578155E-04  2.086922797043E-04   3.623079834675E-04
+ FORCES|    668 -6.901733772862E-05 -1.341227236690E-04 -7.199536163759E-05   1.671395524969E-04
+ FORCES|    669 -6.901603411263E-05 -1.341226618586E-04 -7.197413206578E-05   1.671298210233E-04
+ FORCES|    670  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    671  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    672  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    673  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    674  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    675  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    676  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    677  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    678  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    679  9.502757959458E-04  8.491687011850E-04  1.545358063290E-03   2.003058440287E-03
+ FORCES|    680 -4.675800245737E-04 -5.771032642012E-04 -1.157388508130E-03   1.375219042801E-03
+ FORCES|    681 -4.676190345954E-04 -5.764890737016E-04 -1.171375858418E-03   1.386769128333E-03
+ FORCES|    682  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    683  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    684  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    685  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    686  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    687  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    688  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    689  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    690  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    691  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    692  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    693  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    694  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    695  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    696  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    697 -1.168465565524E-04  1.095188168986E-04  1.581826495893E-03   1.589912749852E-03
+ FORCES|    698  9.017082213961E-05 -2.925132432666E-05 -9.553301321411E-04   9.600219156441E-04
+ FORCES|    699  9.021354890501E-05 -2.920261848047E-05 -9.693022349757E-04   9.739292069041E-04
+ FORCES|    700  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    701  5.203744418416E-11 -1.390636242564E-11 -6.019367696364E-09   6.019608687161E-09
+ FORCES|    702  4.102682678884E-10 -1.800901848219E-10 -8.722581498616E-09   8.734081550243E-09
+ FORCES|    703 -2.415865379350E-03  1.678392657380E-03  1.174172226810E-03   3.167347133123E-03
+ FORCES|    704  6.800789890864E-04 -7.113682691231E-04 -1.319065344199E-03   1.645747741296E-03
+ FORCES|    705  6.721672829759E-04 -7.157825591315E-04 -1.051028432437E-03   1.438337336667E-03
+ FORCES|    706  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    707  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    708 -3.594002869193E-10  6.240254864491E-11 -3.619225880540E-09   3.637562180731E-09
+ FORCES|    709  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    710  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    711  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    712  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    713 -3.190672691598E-10 -2.312678609912E-10 -7.104428412304E-09   7.115349029481E-09
+ FORCES|    714  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    715  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    716  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    717  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    718  1.054556351055E-06 -2.620105464103E-05 -4.629353018668E-04   4.636773674312E-04
+ FORCES|    719  8.894780605636E-06  4.449641560713E-05  5.436822894314E-05   7.081632892432E-05
+ FORCES|    720  8.889619722934E-06  4.450808935379E-05  5.151514285406E-05   6.865715767505E-05
+ FORCES|    721 -7.185934916711E-04  4.030833575394E-04  1.958405552927E-03   2.124665881764E-03
+ FORCES|    722  3.612577670471E-04 -4.162059392301E-04 -1.423125536349E-03   1.526112987400E-03
+ FORCES|    723  3.593063576468E-04 -4.184763575337E-04 -1.511689902445E-03   1.609170557030E-03
+ FORCES|    724  5.377628007268E-04 -5.324352758103E-04  1.717570257214E-03   1.876892043044E-03
+ FORCES|    725 -3.284128804769E-05  2.702600658373E-04 -1.228560058269E-03   1.258363568354E-03
+ FORCES|    726 -3.270189187579E-05  2.703385547675E-04 -1.213070717797E-03   1.243258989231E-03
+ FORCES|    727  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    728  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    729  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    730  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    731  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    732  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    733  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    734  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    735  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    736  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    737  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    738  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    739  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    740  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    741  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    742  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    743  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    744  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    745  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    746  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    747  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    748  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    749  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    750  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    751  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    752  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    753  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    754  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    755  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    756  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    757  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    758  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    759  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    760  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    761  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    762  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    763  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    764  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    765  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    766  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    767  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    768  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    769  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    770  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    771  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    772  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    773  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    774  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    775  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    776  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    777  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    778  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    779  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    780  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    781  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    782  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    783  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    784  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    785  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    786  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    787  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    788  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    789  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    790  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    791  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    792  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    793 -8.345223883100E-04  8.829024324494E-04  7.984986704920E-04   1.453803442214E-03
+ FORCES|    794  2.794488649243E-04 -5.940969768970E-04 -6.439334133332E-04   9.196157495783E-04
+ FORCES|    795  2.794554086666E-04 -5.940901671975E-04 -6.449616794602E-04   9.203336461121E-04
+ FORCES|    796  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    797  3.787246843269E-10 -3.242217032187E-11 -9.819782385907E-09   9.827136393182E-09
+ FORCES|    798  2.853086409949E-10 -2.770489071537E-10 -3.930045796101E-10   5.591151197883E-10
+ FORCES|    799  1.612722670767E-04 -1.120487154015E-04 -2.196628991627E-04   2.946446130846E-04
+ FORCES|    800 -8.089596243387E-05  5.554325771796E-05  6.619335151454E-05   1.183670984723E-04
+ FORCES|    801 -8.089582497415E-05  5.554362308106E-05  6.603802440861E-05   1.182803839654E-04
+ FORCES|    802  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    803 -3.883153068885E-10  5.291580604706E-10  1.728685627930E-09   1.849094651643E-09
+ FORCES|    804 -8.715746678493E-11 -1.678966225254E-11 -4.902849171303E-09   4.903652548185E-09
+ FORCES|    805  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    806 -1.235444628997E-10  1.071461228972E-09 -8.923106044038E-09   8.988053953590E-09
+ FORCES|    807  3.802847768891E-10 -6.104692634782E-10 -8.193315467007E-09   8.224822647029E-09
+ FORCES|    808  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    809  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    810  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    811  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    812  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    813  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    814  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    815  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    816  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    817 -5.950225017621E-03 -8.906986051150E-04 -1.072101559775E-03   6.111294749883E-03
+ FORCES|    818  1.548617939316E-03 -1.458361298845E-04 -9.627976503209E-04   1.829334582359E-03
+ FORCES|    819  1.534256243976E-03 -1.318284903218E-04 -1.172095844403E-03   1.935233743377E-03
+ FORCES|    820 -5.000415643815E-04  2.085668898294E-04 -4.822988548420E-04   7.253646662363E-04
+ FORCES|    821  2.432263281108E-04 -8.548459870181E-05  1.368616479039E-04   2.918865772324E-04
+ FORCES|    822  2.432246848904E-04 -8.549030347357E-05  1.370424886100E-04   2.919717161173E-04
+ FORCES|    823  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    824  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    825  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    826 -3.893063468395E-04 -9.050722914043E-04  2.114655463945E-04   1.007686936339E-03
+ FORCES|    827  1.467659157818E-04  2.531282408970E-04 -6.012302965130E-04   6.686493922977E-04
+ FORCES|    828  1.459030932827E-04  2.531572901402E-04 -6.329674974928E-04   6.971543437883E-04
+ FORCES|    829  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    830  3.990934552687E-10  7.325627492378E-10 -8.709015169168E-09   8.748878155764E-09
+ FORCES|    831  7.383979152010E-10 -3.363707894508E-10 -4.293183735293E-09   4.369187953631E-09
+ FORCES|    832  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    833  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    834  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    835 -1.006765693019E-04 -6.015049259555E-05  1.177043500903E-03   1.182871614497E-03
+ FORCES|    836  6.143358929381E-05  3.795303466994E-05 -6.776494431187E-04   6.814860867936E-04
+ FORCES|    837  6.142500509505E-05  3.793413649412E-05 -6.766143968417E-04   6.804550477261E-04
+ FORCES|    838  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    839  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    840  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    841  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    842  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    843  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    844  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    845  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    846  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    847  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    848  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    849  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    850  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    851  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    852  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    853 -1.483320010997E-06  2.459991747851E-04 -5.218589089792E-04   5.769354514277E-04
+ FORCES|    854 -2.645358732884E-04  2.490772610697E-05 -4.229796588063E-04   4.995111758912E-04
+ FORCES|    855 -2.645247997888E-04  2.499951706705E-05 -4.409289547091E-04   5.147977162515E-04
+ FORCES|    856  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    857  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    858  8.666459720916E-11  9.302763665183E-11 -1.211268188307E-09   1.217922623812E-09
+ FORCES|    859 -7.507140948184E-04 -9.778678636933E-04  2.222404316099E-03   2.541432303882E-03
+ FORCES|    860  2.288761424516E-04 -1.077400531172E-04 -1.018275398634E-03   1.049226855877E-03
+ FORCES|    861  1.610279162479E-04 -1.487112226428E-04 -2.192944180909E-03   2.203871411433E-03
+ FORCES|    862  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    863  8.079985500841E-12 -1.739721878150E-10 -1.198362849593E-09   1.210952157430E-09
+ FORCES|    864  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    865 -8.564995361706E-05  3.180785243973E-06  1.480666285905E-04   1.710840683744E-04
+ FORCES|    866  4.332177310492E-05 -1.233824350932E-06 -1.089080562416E-04   1.172146025963E-04
+ FORCES|    867  4.331958175522E-05 -1.234760578176E-06 -1.089293397313E-04   1.172335781738E-04
+ FORCES|    868  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    869  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES|    870  0.000000000000E+00  0.000000000000E+00  0.000000000000E+00   0.000000000000E+00
+ FORCES| Sum    -4.216390831934E-03 -1.537869246637E-03 -4.767347251219E-02
+ FORCES| Total atomic force                                                   4.788426646445E-02
+
+ *** WARNING in force_env_methods.F:522 :: To print the stress tensor ***
+ *** switch on the virial evaluation with the keyword: STRESS_TENSOR  ***
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                             12     0.000     0.000     0.002     0.002
+ register_2d_local                    2     0.000     0.000     0.001     0.001
+ register_2d_l_bw_o_75_20_9           1     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_75_20_9           1     0.000     0.001     0.000     0.001
+ 2d_local                             4     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_75_20_9                    3     0.000     0.000     0.000     0.000
+ register_1d_local                    2     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_18_482            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_18_482            1     0.000     0.000     0.000     0.000
+ 1d_local                             4     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_75_20_9                    1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_18_482                     3     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_18_482                     1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  4           1           1
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 153
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Allreduce           48                   1170.
+ MP_Sync                 1
+ MP_Alltoall             4                 277200.
+ MP_SendRecv             1                 108000.
+ MP_ISendRecv            3                 108000.
+ MP_Wait                 3
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ P. Clabaut, P. Fleurat-Lessard, C. Michel, S. N. Steinmann.
+ J. Chem. Theory Comput. 16, 4565-4578 (2020).
+ Ten Facets, One Force Field: The GAL19 Force Field for Water-Noble Metal 
+ Interfaces.
+ https://doi.org/10.1021/acs.jctc.0c00091
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee, L. G. Pedersen.
+ J. Chem. Phys. 103, 8577-8593 (1995).
+ A smooth particle mesh Ewald method.
+ https://doi.org/10.1063/1.470117
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.006    0.157    0.157
+ fist_calc_energy_force               1  2.0    0.000    0.000    0.121    0.121
+ force_nonbond_manybody               1  3.0    0.057    0.057    0.057    0.058
+ fist_create_force_env                1  2.0    0.000    0.000    0.030    0.030
+ fist_init                            1  3.0    0.000    0.000    0.030    0.030
+ energy_manybody                      1  3.0    0.029    0.030    0.030    0.030
+ build_fist_neighbor_lists            2  6.0    0.000    0.000    0.029    0.029
+ list_control                         1  3.0    0.000    0.000    0.027    0.027
+ build_nonbonded_neighbor_lists       2  7.0    0.026    0.026    0.026    0.026
+ fist_init_subsys                     1  4.0    0.001    0.003    0.021    0.022
+ write_particle_distances             1  5.0    0.017    0.017    0.017    0.017
+ topology_control                     1  4.0    0.000    0.000    0.008    0.008
+ connectivity_control                 1  5.0    0.000    0.000    0.004    0.005
+ ewald_pw_init                        1  5.0    0.000    0.000    0.003    0.004
+ pw_grid_create_extended              1  6.0    0.000    0.000    0.002    0.004
+ pw_grid_setup_internal               1  7.0    0.000    0.000    0.002    0.004
+ mp_sum_l                            26  2.2    0.002    0.004    0.002    0.004
+ spme_evaluate                        1  3.0    0.000    0.000    0.004    0.004
+ topology_generate_bond               1  6.0    0.000    0.000    0.003    0.003
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 1
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-27 14:39:15.011
+ ***** ** ***  *** **   PROGRAM RAN ON                                  node
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               4032769
+  **** **  *******  **  PROGRAM STOPPED IN /path/to/folder

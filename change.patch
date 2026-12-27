@@ -1,0 +1,132 @@
+From 18a0afd3318444429f2fe3c8de09563f7c96ca5c Mon Sep 17 00:00:00 2001
+From: Jan Wilhelm <JWilhelm@users.noreply.github.com>
+Date: Sun, 27 Dec 2026 14:49:48 +0100
+Subject: [PATCH] FIST: fix lost neighbor pairs when a many-body potential is
+ combined with pair potentials
+
+When a many-body potential (Tersoff, GAL21, ...) required both directions in the neighbor list, both directions of some subcell offsets were discarded for pair potentials, so atom pairs were missing. The second of two opposite images of an atom with itself, each counted with weight 1/2, was missing as well.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/fist_neighbor_lists.F                 |  7 +--
+ tests/Fist/regtest-16/TEST_FILES.toml     |  2 +-
+ tests/Fist/regtest-6/Si_Ar_tersoff_lj.inp | 54 +++++++++++++++++++++++
+ tests/Fist/regtest-6/TEST_FILES.toml      |  1 +
+ 4 files changed, 60 insertions(+), 4 deletions(-)
+ create mode 100644 tests/Fist/regtest-6/Si_Ar_tersoff_lj.inp
+
+diff --git a/src/fist_neighbor_lists.F b/src/fist_neighbor_lists.F
+index 006fb8651c..525597e9fb 100644
+--- a/src/fist_neighbor_lists.F
++++ b/src/fist_neighbor_lists.F
+@@ -559,9 +559,10 @@ CONTAINS
+                            IF (is_full) THEN
+                               atom_order = (atom_a == atom_b)
+                            ELSE
++                              ! Use the same half-space as the subcell loop bounds above.
+                               IF (ik < 0) CYCLE
+                               IF (ik == 0 .AND. ij < 0) CYCLE
+-                              IF (ij == 0 .AND. ii < 0) CYCLE
++                              IF (ik == 0 .AND. ij == 0 .AND. ii < 0) CYCLE
+                            END IF
+                         END IF
+                         IF (subcell000 .AND. atom_order) CYCLE
+@@ -584,8 +585,8 @@ CONTAINS
+                                                   skip=(skip_kind(ikind) .AND. skip_kind(jkind)), &
+                                                   cell=cell, ei_scale14=ei_scale14, &
+                                                   vdw_scale14=vdw_scale14, exclusions=exclusions)
+-                           ! This is to handle properly when interaction radius is larger than cell size
+-                           IF ((atom_a == atom_b) .AND. (ik_start == 0)) THEN
++                           ! Half neighbor list: store both opposite self-images, the force routines count each of them half.
++                           IF ((.NOT. is_full) .AND. (atom_a == atom_b)) THEN
+                               invcellmap = cellmap(-b_pi, -b_pj, -b_pk)
+                               inv_neighbor_kind_pair => nonbonded%neighbor_kind_pairs(invcellmap)
+                               rab = rab - 2.0_dp*cell_v
+diff --git a/tests/Fist/regtest-16/TEST_FILES.toml b/tests/Fist/regtest-16/TEST_FILES.toml
+index a361e49170..04806d2306 100644
+--- a/tests/Fist/regtest-16/TEST_FILES.toml
++++ b/tests/Fist/regtest-16/TEST_FILES.toml
+@@ -3,7 +3,7 @@
+ # e.g. 0 means do not compare anything, running is enough
+ #      1 compares the last total energy in the file
+ #      for details see cp2k/tools/do_regtest
+-"test_gal19.inp"  = [{matcher = "M011", tol = 8e-12, ref = -2.717713309171477}]
++"test_gal19.inp"  = [{matcher = "M011", tol = 8e-12, ref = -2.717713225269226}]
+ "test_gal21.inp"  = [{matcher = "M011", tol = 8e-12, ref = -2.729695004946153}]
+ "test_npt_ia.inp" = [{matcher = "M097", tol = 1e-6, ref = 3.350000}]
+ #EOF
+diff --git a/tests/Fist/regtest-6/Si_Ar_tersoff_lj.inp b/tests/Fist/regtest-6/Si_Ar_tersoff_lj.inp
+new file mode 100644
+index 0000000000..8941d07f1f
+--- /dev/null
++++ b/tests/Fist/regtest-6/Si_Ar_tersoff_lj.inp
+@@ -0,0 +1,54 @@
++! Only the pairs with Ar are within a cutoff: two Si-Ar images at 5 Angstrom and two Ar-Ar images at 8 Angstrom.
++! E = 2*V_SiAr(5 Angstrom) + V_ArAr(8 Angstrom), because an atom and its own image count half
++&GLOBAL
++  PROJECT Si_Ar_tersoff_lj
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD FIST
++  &MM
++    &FORCEFIELD
++      &CHARGE
++        ATOM Si
++        CHARGE 0.0
++      &END CHARGE
++      &CHARGE
++        ATOM Ar
++        CHARGE 0.0
++      &END CHARGE
++      &NONBONDED
++        &LENNARD-JONES
++          ATOMS Ar Ar
++          EPSILON [K_e] 119.8
++          SIGMA [angstrom] 3.405
++        &END LENNARD-JONES
++        &LENNARD-JONES
++          ATOMS Si Ar
++          EPSILON [K_e] 150.0
++          SIGMA [angstrom] 3.6
++        &END LENNARD-JONES
++        &TERSOFF
++          ATOMS Si Si
++        &END TERSOFF
++      &END NONBONDED
++    &END FORCEFIELD
++    &POISSON
++      &EWALD
++        EWALD_TYPE NONE
++      &END EWALD
++    &END POISSON
++  &END MM
++  &SUBSYS
++    &CELL
++      ABC 8.0 30.0 30.0
++    &END CELL
++    &COORD
++      Si -2.0 0.0 -1.5
++      Ar  2.0 0.0  1.5
++    &END COORD
++    &TOPOLOGY
++      CONNECTIVITY OFF
++    &END TOPOLOGY
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/Fist/regtest-6/TEST_FILES.toml b/tests/Fist/regtest-6/TEST_FILES.toml
+index dfb9ceb819..7226a05a5b 100644
+--- a/tests/Fist/regtest-6/TEST_FILES.toml
++++ b/tests/Fist/regtest-6/TEST_FILES.toml
+@@ -13,6 +13,7 @@
+ "Si_tersoff_3.inp"          = [{matcher = "M002", tol = 1.0E-14, ref = -0.759727944846E+01}]
+ "C_tersoff.inp"             = [{matcher = "M002", tol = 1.0E-14, ref = -0.971545611681E+02}]
+ "SiH_tersoff.inp"           = [{matcher = "M002", tol = 1.0E-14, ref = -0.343343965527E+01}]
++"Si_Ar_tersoff_lj.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -0.000453997318213}]
+ "Si_tersoff_coulomb.inp"    = [
+   {matcher = "M011", tol = 1.0E-12, ref = 0.125},
+   {matcher = "FIST_atom_1_force_x", tol = 1.0E-12, ref = -0.015625},
+-- 
+2.52.0
+
