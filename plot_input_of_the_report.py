@@ -22,7 +22,7 @@ after = [energy(f"skin{s}_both/after") for s in skins]
 reference = [energy(f"skin{s}_manybody/after") + energy(f"skin{s}_pair/after") for s in skins]
 print(before, after, reference)
 fig, ax = plt.subplots(figsize=(4.6, 3.2), constrained_layout=True)
-ax.plot(skins, reference, color="black", lw=4, alpha=0.35, label="Tersoff and pair potentials in separate runs")
+ax.plot(skins, reference, color="black", lw=4, alpha=0.35, label="sum of two runs: Tersoff + pair potentials")
 ax.plot(skins, before, "s--", color="tab:red", label="one run, before the fix")
 ax.plot(skins, after, "o-", color="tab:blue", lw=1.2, label="one run, with the fix")
 ax.set(xlabel="VERLET_SKIN (Å)", ylabel="energy (meV)", xlim=(-0.2, 2.2), ylim=(0, 2500))
