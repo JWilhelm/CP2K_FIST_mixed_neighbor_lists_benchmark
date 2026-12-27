@@ -4,6 +4,10 @@ Benchmark for the CP2K pull request that changes two conditions in `src/fist_nei
 
 FIST builds one neighbor list for all potentials. Tersoff, Siepmann, GAL19, GAL21 and other many-body potentials need each pair of atoms twice (a-b and b-a), pair potentials and the real-space part of the Ewald sum need it once. If one pair of elements uses a many-body potential, part of the atom pairs that need only one entry was lost, and in a cell shorter than the cutoff the pair of an atom with its own periodic image was counted once instead of twice.
 
+![Energy of the input of the report for three values of VERLET_SKIN](input_of_the_report_energy.png)
+
+Energy of the input of the report (two pairs of H₂O molecules and a Pt slab), `plot_input_of_the_report.py`.
+
 ## Test set (`runs`)
 
 | system | many-body potential | pair potentials |
@@ -36,12 +40,12 @@ The numbers test the code, not the physics of the interfaces: the force-field pa
 
 ## Run it again
 
-The attachments of the report (`md.inp`, `bonded.inc`, `coord2.inc`, `LJ.inc`) are not copied here; download them from the link above into a folder `<attachments>`.
+The attachments of the report (`md.inp`, `bonded.inc`, `coord2.inc`, `LJ.inc`) are in `input_of_the_report` (posted by P. Clabaut in the CP2K mailing list, link above).
 
-    python3 make_inputs.py <CP2K source tree> <attachments> runs
+    python3 make_inputs.py <CP2K source tree> input_of_the_report runs
     export CP2K_DATA_DIR=<CP2K source tree>/data
     ./run_all.sh <folder with cp2k.psmp> after runs/*/*
-    python3 make_table.py <attachments> runs before after        # "-" instead of <attachments>: without the direct sum for system 1
+    python3 make_table.py input_of_the_report runs before after        # "-" instead of the folder: without the direct sum for system 1
 
 `before`: CP2K master of 27 December 2026, commit bd889df7c8; `after`: the CP2K master a few commits later (d4d3697573) with the final change (the revision printed in the outputs is a local commit). The runs in `timing`, `debug` and `user_as_uploaded_after` were made with the first version of the change on bd889df7c8; afterwards only comments and the order of two conditions in one `IF` changed. GCC 14.3, AMD EPYC (Zen 3), 2 MPI ranks (run times: 4), 1 thread. Account name, host names and cluster paths in the outputs were replaced with `neutral_paths.py`.
 
